@@ -39,6 +39,7 @@ import fixIndesignArabicTextAr from "./articles/ar/fix-indesign-arabic-text.json
 import reactNativeFlutterTailwindRtlArabicFixAr from "./articles/ar/react-native-flutter-tailwind-rtl-arabic-fix.json";
 import pythonArabicTextShapingReportlabMatplotlibAr from "./articles/ar/python-arabic-text-shaping-reportlab-matplotlib.json";
 import typingSpeedTestWpmGuideAr from "./articles/ar/typing-speed-test-wpm-guide.json";
+import arabicKeshidaGeneratorFileUploadGuideAr from "./articles/ar/arabic-keshida-generator-file-upload-guide.json";
 
 // English Imports
 import fixPhotoshopArabicTextEn from "./articles/en/fix-photoshop-arabic-text.json";
@@ -78,6 +79,7 @@ import fixIndesignArabicTextEn from "./articles/en/fix-indesign-arabic-text.json
 import reactNativeFlutterTailwindRtlArabicFixEn from "./articles/en/react-native-flutter-tailwind-rtl-arabic-fix.json";
 import pythonArabicTextShapingReportlabMatplotlibEn from "./articles/en/python-arabic-text-shaping-reportlab-matplotlib.json";
 import typingSpeedTestWpmGuideEn from "./articles/en/typing-speed-test-wpm-guide.json";
+import arabicKeshidaGeneratorFileUploadGuideEn from "./articles/en/arabic-keshida-generator-file-upload-guide.json";
 
 const rawArticles: Article[] = [
   // Arabic Articles
@@ -118,6 +120,7 @@ const rawArticles: Article[] = [
   reactNativeFlutterTailwindRtlArabicFixAr,
   pythonArabicTextShapingReportlabMatplotlibAr,
   typingSpeedTestWpmGuideAr,
+  arabicKeshidaGeneratorFileUploadGuideAr,
 
   // English Articles
   fixPhotoshopArabicTextEn,
@@ -157,6 +160,7 @@ const rawArticles: Article[] = [
   reactNativeFlutterTailwindRtlArabicFixEn,
   pythonArabicTextShapingReportlabMatplotlibEn,
   typingSpeedTestWpmGuideEn,
+  arabicKeshidaGeneratorFileUploadGuideEn,
 ];
 
 // Sort from newer (descending date) to older

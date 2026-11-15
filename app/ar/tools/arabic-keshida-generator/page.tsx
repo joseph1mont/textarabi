@@ -2,7 +2,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
+import FileToolUploader from "@/components/FileToolUploader";
 
 export const metadata: Metadata = {
   title: "أداة تطويل النص العربي والكشيدة الذكية اونلاين | TextArabi",
@@ -81,8 +82,35 @@ export default function KashidaArPage() {
         />
       </div>
 
-      {/* Buy a coffee support section - Perfectly aligned & responsive */}
-      <BuyMeACoffeeButton />
+      {/* High-CTR Publishing & Developer Workflow Callout */}
+      <div className="max-w-5xl mx-auto px-4 mt-4">
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-tajawal shadow-2xs">
+          <span>
+            <strong className="text-slate-900 font-cairo">
+              تجهّز مقالات عربية أو ملفات توثيق برمجية؟
+            </strong>{" "}
+            حوّل النصوص المنسقة من جوجل دكس ووورد أو كود HTML إلى ماركدون نظيف.
+          </span>
+          <Link
+            href="/ar/tools/rich-text-to-markdown/"
+            className="shrink-0 text-blue-600 font-bold hover:text-blue-800 underline"
+          >
+            افتح محول HTML إلى Markdown &larr;
+          </Link>
+        </div>
+      </div>
+
+      {/* Batch File Processing Section */}
+      <section className="max-w-5xl mx-auto px-4 my-8">
+        <FileToolUploader
+          title="معالجة الملفات الكاملة دفعة واحدة (.txt, .srt, .csv)"
+          acceptedExtensions=".txt,.srt,.csv"
+          lang="ar"
+        />
+      </section>
+
+      {/* High-Converting AutoRTL Pro Product Banner */}
+      <AutoRTLPluginBanner />
 
       {/* SEO & Developer Comprehensive Technical Guide */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">
@@ -161,6 +189,17 @@ export default function KashidaArPage() {
               </Link>
               .
             </li>
+            <li>
+              عند نقل المسودات المنسقة من مستندات جوجل أو وورد لنشرها في مواقع
+              الويب الثابتة أو مستودعات GitHub، استخدم{" "}
+              <Link
+                href="/ar/tools/rich-text-to-markdown/"
+                className="text-blue-600 font-semibold underline hover:text-blue-800"
+              >
+                أداة تحويل النص المنسق وHTML إلى ماركدون
+              </Link>{" "}
+              للحصول على بنية نظيفة خالية من أكواد التنسيق الزائدة.
+            </li>
           </ul>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
@@ -169,7 +208,7 @@ export default function KashidaArPage() {
           <p>
             تعاني بعض نسخ برامج التصميم من مشاكل في تفعيل محاذاة الكشيدة
             الأوتوماتيكية. توفر أداتنا حلاً مباشراً من خلال توليد النص الممتد
-            مسبقاً، مما يتيح للمصمم نسخه ولصقه في أداة الكتابة داخل Photoshop أو
+            مسبقاً، مما يتيح للمصمم نسخ ولصقه في أداة الكتابة داخل Photoshop أو
             Figma دون القلق حول تفكك الحروف أو تغير اتجاه النص.
           </p>
 

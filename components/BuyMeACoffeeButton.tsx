@@ -1,3 +1,4 @@
+// file path: components/BuyMeACoffeeButton.tsx
 "use client";
 
 import Image from "next/image";
@@ -37,15 +38,15 @@ export default function BuyMeACoffeeButton() {
             }`}
           >
             {isArabic
-              ? "نشكر دعمكم لاستمرار الموقع مجانًا لجميع المصممين والمطورين العرب."
-              : "Thank you for supporting us and keeping these tools free for designers and developers."}
+              ? "دعمك المقترح (5$ مقترحة) يساعدنا في الحفاظ على الأدوات مجانية بالكامل لجميع المطورين والمصممين."
+              : "Your support ($5 suggested contribution) helps keep these tools free and open for all developers and designers."}
           </p>
         </div>
 
         {/* Buy Me a Coffee button */}
-        <div className="flex-shrink-0">
+        <div className="flex-shrink-0 flex flex-col items-center gap-1.5">
           <a
-            href="https://buymeacoffee.com/fwdusa"
+            href="https://buymeacoffee.com/fwdusa/e/595460"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block transition-transform hover:scale-105 active:scale-95"
@@ -64,6 +65,11 @@ export default function BuyMeACoffeeButton() {
               unoptimized
             />
           </a>
+          <span className="text-[11px] font-semibold text-emerald-800">
+            {isArabic
+              ? "☕ دعم اختياري (5$ مقترحة)"
+              : "☕ Optional Support ($5 suggested)"}
+          </span>
         </div>
       </div>
     </div>

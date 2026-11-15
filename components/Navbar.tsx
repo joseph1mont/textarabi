@@ -19,6 +19,7 @@ import {
   Maximize2,
   Spline,
   FileText,
+  FileCode2,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -85,6 +86,13 @@ export default function Navbar() {
           ? "/ar/tools/arabic-text-normalizer"
           : "/tools/arabic-text-normalizer",
         icon: FileText,
+      },
+      {
+        name: isArabic ? "تحويل المنسق إلى ماركدون" : "Rich Text to Markdown",
+        href: isArabic
+          ? "/ar/tools/rich-text-to-markdown"
+          : "/tools/rich-text-to-markdown",
+        icon: FileCode2,
       },
       {
         name: isArabic ? "مسح ضوئي OCR" : "OCR Scanner",
@@ -159,9 +167,9 @@ export default function Navbar() {
             <span>{content.home}</span>
           </Link>
 
-          {/* Tools Dropdown Menu with Hover Bridge */}
+          {/* Tools Dropdown Menu with Clean Wrapper Hover */}
           <div
-            className="relative inline-flex items-center py-1.5 group before:content-[''] before:absolute before:-bottom-3 before:left-0 before:w-full before:h-4"
+            className="relative inline-flex items-center py-1.5 group"
             onMouseEnter={() => setToolsOpen(true)}
             onMouseLeave={() => setToolsOpen(false)}
           >
@@ -179,9 +187,9 @@ export default function Navbar() {
               />
             </button>
 
-            {/* Submenu Dropdown Container */}
+            {/* Submenu Dropdown Container with paddingTop buffer */}
             <div
-              className={`absolute top-full mt-2 w-64 bg-white rounded-xl border border-slate-200 shadow-lg py-2 z-50 flex flex-col gap-0.5 text-start transition-all duration-150 origin-top ${
+              className={`absolute top-full pt-2 w-64 z-50 transition-all duration-150 origin-top ${
                 isArabic ? "right-0" : "left-0"
               } ${
                 toolsOpen
@@ -189,20 +197,22 @@ export default function Navbar() {
                   : "opacity-0 scale-95 pointer-events-none"
               }`}
             >
-              {content.toolLinks.map((tool, idx) => {
-                const Icon = tool.icon;
-                return (
-                  <Link
-                    key={idx}
-                    href={tool.href}
-                    onClick={() => setToolsOpen(false)}
-                    className="flex items-center gap-3 px-4 py-2.5 text-xs font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 transition-all"
-                  >
-                    <Icon className="w-4 h-4 text-slate-400 shrink-0" />
-                    <span>{tool.name}</span>
-                  </Link>
-                );
-              })}
+              <div className="bg-white rounded-xl border border-slate-200 shadow-lg py-2 flex flex-col gap-0.5 text-start">
+                {content.toolLinks.map((tool, idx) => {
+                  const Icon = tool.icon;
+                  return (
+                    <Link
+                      key={idx}
+                      href={tool.href}
+                      onClick={() => setToolsOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 transition-all"
+                    >
+                      <Icon className="w-4 h-4 text-slate-400 shrink-0" />
+                      <span>{tool.name}</span>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

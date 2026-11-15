@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import FileToolUploader from "@/components/FileToolUploader";
 
 export const metadata: Metadata = {
   title: "Arabic Keshida Generator & Tatweel Text Justifier | TextArabi",
@@ -72,14 +72,39 @@ export default function KeshidaGeneratorPage() {
         </p>
       </div>
 
-      {/* Primary Tool Component */}
+      {/* Primary Tool Component (Copy/Paste Mode) */}
       <TextUtilityPanel
         initialMode="keshida"
         lang="en"
         allowedTool="arabic-keshida-generator"
       />
 
-      <BuyMeACoffeeButton />
+      {/* High-CTR Publishing Workflow Callout */}
+      <div className="max-w-5xl mx-auto px-4 mt-4">
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-tajawal shadow-2xs">
+          <span>
+            <strong className="text-slate-900 font-cairo">
+              Drafting bilingual articles or documentation?
+            </strong>{" "}
+            Convert Google Docs, Word formatting, or raw HTML into clean
+            Markdown.
+          </span>
+          <Link
+            href="/tools/rich-text-to-markdown/"
+            className="shrink-0 text-blue-600 font-bold hover:text-blue-800 underline"
+          >
+            Open HTML to Markdown Converter &rarr;
+          </Link>
+        </div>
+      </div>
+
+      {/* Batch File Processing Tool Section */}
+      <section className="max-w-5xl mx-auto px-4 my-8">
+        <FileToolUploader
+          title="Batch Process Files (.txt, .srt, .csv)"
+          acceptedExtensions=".txt,.srt,.csv"
+        />
+      </section>
 
       {/* 1200+ Words Technical SEO Guide */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">
@@ -227,7 +252,16 @@ export default function KeshidaGeneratorPage() {
             >
               OCR image extractor
             </Link>{" "}
-            or use our all-in-one text normalizer suite.
+            or use our all-in-one text normalizer suite. Once your headings and
+            body copy are formatted, you can also run rich drafts from Google
+            Docs or Word through our{" "}
+            <Link
+              href="/tools/rich-text-to-markdown/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              HTML to Markdown converter
+            </Link>{" "}
+            to publish clean documentation, READMEs, and static web articles.
           </p>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">

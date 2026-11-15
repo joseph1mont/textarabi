@@ -1,3 +1,4 @@
+// file path: components/AutoRTLPluginBanner.tsx
 "use client";
 
 import Image from "next/image";
@@ -27,8 +28,8 @@ export default function AutoRTLPluginBanner() {
             }`}
           >
             {isArabic
-              ? "🎨 هل تعبت من عكس النصوص العربية يدويًا في فوتوشوب؟"
-              : "🎨 Tired of manually fixing reversed Arabic text in Photoshop?"}
+              ? "🎨 هل تعبت من عكس الاتجاهات العربية في InDesign؟"
+              : "🎨 Tired of manually fixing Arabic document flow in InDesign?"}
           </strong>
 
           <p
@@ -37,27 +38,27 @@ export default function AutoRTLPluginBanner() {
             }`}
           >
             {isArabic
-              ? "احصل على AutoRTL Pro، الإضافة الاحترافية لحل مشاكل الحروف المقطعة والمعكوسة بنقرة واحدة."
-              : "Get AutoRTL Pro, the ultimate one-click plugin for flawless Arabic typography and layout shaping."}
+              ? "احصل على AutoRTL، الإضافة الاحترافية لمعالجة اتجاهات الصفحات، الماستر بيج، وتدفق الأعمدة تلقائياً."
+              : "Get AutoRTL, the ultimate automated extension for InDesign document layout, master pages, and column flow."}
           </p>
         </div>
 
         {/* Buy Me a Coffee / Product Link Button */}
         <div className="flex-shrink-0 flex flex-col items-center gap-2">
           <a
-            href="https://buymeacoffee.com/fwdusa/e/593481"
+            href="https://buymeacoffee.com/fwdusa/e/595460"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block transition-transform hover:scale-105 active:scale-95"
             aria-label={
               isArabic
-                ? "احصل على إضافة AutoRTL Pro عبر Buy Me a Coffee"
-                : "Get AutoRTL Pro on Buy Me a Coffee"
+                ? "تحميل مجاني لإضافة AutoRTL عبر Buy Me a Coffee"
+                : "Free Download AutoRTL on Buy Me a Coffee"
             }
           >
             <Image
               src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
-              alt={isArabic ? "احصل على الإضافة" : "Get the Plugin"}
+              alt={isArabic ? "تحميل مجاني" : "Free Download"}
               width={545}
               height={153}
               className="h-12 w-auto object-contain shadow-xs rounded-lg"
@@ -66,8 +67,8 @@ export default function AutoRTLPluginBanner() {
           </a>
           <span className="text-xs font-semibold text-amber-800">
             {isArabic
-              ? "⚡ تحميل فوري • $9 فقط"
-              : "⚡ Instant Download • Only $9"}
+              ? "🎁 تحميل مجاني • 5$ مقترحة للدعم (اختياري)"
+              : "🎁 Free Download • $5 suggested contribution (Optional)"}
           </span>
         </div>
       </div>

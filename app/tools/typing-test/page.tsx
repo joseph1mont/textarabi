@@ -1,3 +1,4 @@
+// file path: app/tools/typing-test/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
@@ -77,6 +78,25 @@ export default function TypingTestPage() {
         lang="en"
         allowedTool="typing-test"
       />
+
+      {/* High-CTR Developer Workflow Callout */}
+      <div className="max-w-5xl mx-auto px-4 mt-4">
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-tajawal shadow-2xs">
+          <span>
+            <strong className="text-slate-900 font-cairo">
+              Drafting articles or technical documentation?
+            </strong>{" "}
+            Convert Google Docs, Word formatting, or raw HTML into clean
+            Markdown.
+          </span>
+          <Link
+            href="/tools/rich-text-to-markdown/"
+            className="shrink-0 text-blue-600 font-bold hover:text-blue-800 underline"
+          >
+            Open Rich Text to Markdown Converter &rarr;
+          </Link>
+        </div>
+      </div>
 
       <BuyMeACoffeeButton />
 
@@ -184,7 +204,16 @@ export default function TypingTestPage() {
             >
               SVG text converter tool
             </Link>
-            .
+            . If you are preparing documentation or publishing drafts from Word
+            or Google Docs into static sites and GitHub, run your formatted text
+            through our{" "}
+            <Link
+              href="/tools/rich-text-to-markdown/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              Rich Text and HTML to Markdown converter
+            </Link>{" "}
+            to ensure clean publishing syntax.
           </p>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">

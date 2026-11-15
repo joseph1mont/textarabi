@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
 
 export const metadata: Metadata = {
   title: "أداة استخراج النصوص OCR من الصور اونلاين | TextArabi",
@@ -55,13 +55,34 @@ export default function OcrTextScannerArPage() {
         </p>
       </div>
 
-      <TextUtilityPanel
-        initialMode="scan"
-        lang="ar"
-        allowedTool="ocr-scanner"
-      />
+      <div className="max-w-5xl mx-auto px-4">
+        <TextUtilityPanel
+          initialMode="scan"
+          lang="ar"
+          allowedTool="ocr-scanner"
+        />
+      </div>
 
-      <BuyMeACoffeeButton />
+      {/* High-CTR Publishing & Developer Workflow Callout */}
+      <div className="max-w-5xl mx-auto px-4 mt-4">
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-tajawal shadow-2xs">
+          <span>
+            <strong className="text-slate-900 font-cairo">
+              تجهّز مسودات مقالات أو ملفات توثيق من صور مستندات؟
+            </strong>{" "}
+            حوّل النصوص المنسقة المستخرجة إلى ماركدون نظيف.
+          </span>
+          <Link
+            href="/ar/tools/rich-text-to-markdown/"
+            className="shrink-0 text-blue-600 font-bold hover:text-blue-800 underline"
+          >
+            افتح محول النص المنسق إلى Markdown &larr;
+          </Link>
+        </div>
+      </div>
+
+      {/* High-Converting AutoRTL Pro Product Banner */}
+      <AutoRTLPluginBanner />
 
       {/* SEO & Technical Overview */}
       <section
@@ -95,7 +116,16 @@ export default function OcrTextScannerArPage() {
             >
               أداة إزالة التشكيل وتنظيف النصوص
             </Link>{" "}
-            لتحضير الكلمات لمحركات البحث وقواعد البيانات.
+            لتحضير الكلمات لمحركات البحث وقواعد البيانات. وعند رغبتك في تحويل
+            الملاحظات والمستندات الممسوحة ضوئياً إلى مقالات أو ملفات توثيق بصيغة
+            ماركدون (Markdown) لنشرها في موقعك أو مستودعات جيت هب، يمكنك استخدام{" "}
+            <Link
+              href="/ar/tools/rich-text-to-markdown/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              أداة تحويل النص المنسق وHTML إلى ماركدون
+            </Link>{" "}
+            بكل سهولة.
           </p>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">

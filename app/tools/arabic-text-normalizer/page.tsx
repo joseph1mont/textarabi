@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import FileToolUploader from "@/components/FileToolUploader";
 
 export const metadata: Metadata = {
   title:
@@ -84,7 +84,33 @@ export default function ArabicTextNormalizerEnPage() {
       {/* Primary Tool Panel */}
       <TextUtilityPanel initialMode="reverse" lang="en" />
 
-      <BuyMeACoffeeButton />
+      {/* High-CTR Content & Developer Workflow Callout */}
+      <div className="max-w-5xl mx-auto px-4 mt-4">
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-tajawal shadow-2xs">
+          <span>
+            <strong className="text-slate-900 font-cairo">
+              Publishing cleaned copy to a static site or GitHub?
+            </strong>{" "}
+            Convert Google Docs, Word formatting, or raw HTML into clean
+            Markdown.
+          </span>
+          <Link
+            href="/tools/rich-text-to-markdown/"
+            className="shrink-0 text-blue-600 font-bold hover:text-blue-800 underline"
+          >
+            Open Rich Text to Markdown Converter &rarr;
+          </Link>
+        </div>
+      </div>
+
+      {/* Batch File Processing Section */}
+      <div className="mt-8">
+        <FileToolUploader
+          title="Batch Process Document File"
+          acceptedExtensions=".txt,.srt,.csv,.json"
+          lang="en"
+        />
+      </div>
 
       {/* Technical Overview Section */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">
@@ -142,7 +168,16 @@ export default function ArabicTextNormalizerEnPage() {
             Traditional JavaScript counters can be misleading when working with
             complex UTF-8 strings containing diacritics. Our counter engine
             tracks character density, word frequencies, and byte allocations to
-            keep your meta tags inside SERP snippet limits.
+            keep your meta tags inside SERP snippet limits. When migrating
+            cleaned drafts from Google Docs or Word into static blogs (Next.js,
+            Hugo, or Jekyll), run your copy through our{" "}
+            <Link
+              href="/tools/rich-text-to-markdown/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              Rich Text and HTML to Markdown converter
+            </Link>{" "}
+            to strip bloated inline styles before publishing.
           </p>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">

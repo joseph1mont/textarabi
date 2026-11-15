@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
 
 export const metadata: Metadata = {
   title: "مُحول النص العربي إلى متجه SVG اونلاين | TextArabi",
@@ -73,13 +73,34 @@ export default function VectorTextArPage() {
       </div>
 
       {/* Primary Tool Panel */}
-      <TextUtilityPanel
-        initialMode="vector"
-        lang="ar"
-        allowedTool="arabic-text-to-vector"
-      />
+      <div className="max-w-5xl mx-auto px-4">
+        <TextUtilityPanel
+          initialMode="vector"
+          lang="ar"
+          allowedTool="arabic-text-to-vector"
+        />
+      </div>
 
-      <BuyMeACoffeeButton />
+      {/* High-CTR Publishing & Developer Workflow Callout */}
+      <div className="max-w-5xl mx-auto px-4 mt-4">
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-tajawal shadow-2xs">
+          <span>
+            <strong className="text-slate-900 font-cairo">
+              تجهّز وثائق برمجية أو ملفات توثيق لمشروعك؟
+            </strong>{" "}
+            حوّل النصوص المنسقة من جوجل دكس أو وورد إلى ماركدون نظيف.
+          </span>
+          <Link
+            href="/ar/tools/rich-text-to-markdown/"
+            className="shrink-0 text-blue-600 font-bold hover:text-blue-800 underline"
+          >
+            افتح محول النص المنسق إلى Markdown &larr;
+          </Link>
+        </div>
+      </div>
+
+      {/* High-Converting AutoRTL Pro Product Banner */}
+      <AutoRTLPluginBanner />
 
       {/* SEO & Developer Comprehensive Technical Guide */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">
@@ -141,7 +162,15 @@ export default function VectorTextArPage() {
               منقي ومعالج النصوص العربية
             </Link>{" "}
             ثم تحويله إلى متجه SVG لاستيراده كرمز رسومي ثابت داخل البرامج دون
-            أدنى تشويه.
+            أدنى تشويه. وعند إعداد مستندات التوثيق الفنية أو ملفات الـ{" "}
+            <code>README.md</code> الخاصة بمشروعك، استعن بـ{" "}
+            <Link
+              href="/ar/tools/rich-text-to-markdown/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              أداة تحويل النص المنسق إلى Markdown
+            </Link>{" "}
+            لتحويل المسودات المكتوبة إلى بنية ماركدون قياسية ونظيفة.
           </p>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">

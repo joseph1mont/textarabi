@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Cairo, Tajawal, Amiri, Inter } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -57,6 +58,25 @@ export default function RootLayout({
       className={`${inter.variable} ${cairo.variable} ${tajawal.variable} ${amiri.variable} bg-slate-50 min-h-screen antialiased`}
     >
       <body className="min-h-screen flex flex-col text-slate-800 font-sans">
+        {/* Official Grow Installation Script */}
+        <Script
+          id="grow-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              !(function(){
+                window.growMe || ((window.growMe = function(e){window.growMe._.push(e);}),(window.growMe._=[]));
+                var e = document.createElement("script");
+                e.type = "text/javascript";
+                e.src = "https://faves.grow.me/main.js";
+                e.defer = !0;
+                e.setAttribute("data-grow-faves-site-id","U2l0ZTo3ZTM0ZjQ2Ni0wM2Y5LTRlN2ItOTY5OS1kMThlMTgyN2ZmMzI=");
+                var t = document.getElementsByTagName("script")[0];
+                t.parentNode.insertBefore(e,t);
+              })();
+            `,
+          }}
+        />
         <GoogleAnalytics gaId="G-M3KFLTY6T7" />
         <Navbar />
         {children}

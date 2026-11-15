@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import FileToolUploader from "@/components/FileToolUploader";
 
 export const metadata: Metadata = {
   title:
@@ -82,13 +82,40 @@ export default function ArabicTextNormalizerArPage() {
       </div>
 
       {/* Primary Tool Panel */}
-      <TextUtilityPanel
-        initialMode="reverse"
-        lang="ar"
-        allowedTool="arabic-text-normalizer"
-      />
+      <div className="max-w-5xl mx-auto px-4">
+        <TextUtilityPanel
+          initialMode="reverse"
+          lang="ar"
+          allowedTool="arabic-text-normalizer"
+        />
+      </div>
 
-      <BuyMeACoffeeButton />
+      {/* High-CTR Publishing & Developer Workflow Callout */}
+      <div className="max-w-5xl mx-auto px-4 mt-4">
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-tajawal shadow-2xs">
+          <span>
+            <strong className="text-slate-900 font-cairo">
+              تجهّز مسودات مقالات لمواقع الويب الثابتة أو جيت هب؟
+            </strong>{" "}
+            حوّل النصوص المنسقة من جوجل دكس أو وورد إلى ماركدون نظيف.
+          </span>
+          <Link
+            href="/ar/tools/rich-text-to-markdown/"
+            className="shrink-0 text-blue-600 font-bold hover:text-blue-800 underline"
+          >
+            افتح محول النص المنسق إلى Markdown &larr;
+          </Link>
+        </div>
+      </div>
+
+      {/* Batch File Processing Section */}
+      <div className="max-w-5xl mx-auto px-4 mt-8">
+        <FileToolUploader
+          title="معالجة الملفات والمستندات دفعة واحدة"
+          acceptedExtensions=".txt,.srt,.csv,.json"
+          lang="ar"
+        />
+      </div>
 
       {/* SEO & Developer Comprehensive Technical Guide */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">
@@ -163,10 +190,20 @@ export default function ArabicTextNormalizerArPage() {
             3. عداد الأحرف ودقة وسوم الميتا (Meta Tags Audit)
           </h3>
           <p>
-            تستلك الحروف العربية مساحة عرض بصري (بالبكسل) أكبر داخل مستطيلات
+            تستهلك الحروف العربية مساحة عرض بصري (بالبكسل) أكبر داخل مستطيلات
             نتائج بحث جوجل مقارنة بالحروف اللاتينية. تتبع أداتنا عدد الحروف
             الفعلي، الكلمات، وحجم البايتات المستهلكة لضمان عدم قطع الملاحظات
-            الوصفية والعناوين في صفحات النتائج. لمزيد من الشرح المعماري، راجع{" "}
+            الوصفية والعناوين في صفحات النتائج. وعند نقل المسودات والمقالات بعد
+            مراجعتها من مستندات جوجل أو وورد لنشرها في المدونات أو منصات التدوين
+            الثابتة، يمكنك استخدام{" "}
+            <Link
+              href="/ar/tools/rich-text-to-markdown/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              أداة تحويل النص المنسق وHTML إلى ماركدون
+            </Link>{" "}
+            لتوليد صيغة نظيفة وخالية من الشوائب البرمجية. لمزيد من الشرح
+            المعماري، راجع{" "}
             <Link
               href="/ar/blog/seo-developer-guide-character-counter-tashkeel-removal"
               className="text-blue-600 font-semibold underline hover:text-blue-800"
@@ -180,7 +217,7 @@ export default function ArabicTextNormalizerArPage() {
             4. تنسيق حمولات JSON ودعم ترميز UTF-8
           </h3>
           <p>
-            تحول محلات JSON القياسية النصوص العربية إلى رموز يونيكود سداسية
+            تحول محللات JSON القياسية النصوص العربية إلى رموز يونيكود سداسية
             عشرية (مثل <code>\u0627\u0644</code>). يقوم المنسق بتجميل وتدقيق
             ملفات JSON مع الحفاظ الكامل على السلاسل العربية الواضحة وتوافق
             مخططات Schema.org، مما يمنع أخطاء التحليل في أدوات Google Search
@@ -188,7 +225,7 @@ export default function ArabicTextNormalizerArPage() {
           </p>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
-            5. استخراج النصوص الضوئي (OCR) محلياً وبأممان تام
+            5. استخراج النصوص الضوئي (OCR) محلياً وبأمان تام
           </h3>
           <p>
             استخرج النصوص العربية والإنجليزية من التصميمات، المستندات الممسوحة

@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
 
 export const metadata: Metadata = {
   title: "Arabic Text to Vector (SVG Path) Outline Converter | TextArabi",
@@ -73,13 +73,35 @@ export default function TextToVectorPage() {
       </div>
 
       {/* Primary Tool Component */}
-      <TextUtilityPanel
-        initialMode="vector"
-        lang="en"
-        allowedTool="arabic-text-to-vector"
-      />
+      <div className="max-w-5xl mx-auto px-4">
+        <TextUtilityPanel
+          initialMode="vector"
+          lang="en"
+          allowedTool="arabic-text-to-vector"
+        />
+      </div>
 
-      <BuyMeACoffeeButton />
+      {/* High-CTR Developer Workflow Callout */}
+      <div className="max-w-5xl mx-auto px-4 mt-4">
+        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 font-tajawal shadow-2xs">
+          <span>
+            <strong className="text-slate-900 font-cairo">
+              Preparing web docs or a GitHub README?
+            </strong>{" "}
+            Convert pasted Google Docs, Word formatting, or raw HTML into clean
+            Markdown.
+          </span>
+          <Link
+            href="/tools/rich-text-to-markdown/"
+            className="shrink-0 text-blue-600 font-bold hover:text-blue-800 underline"
+          >
+            Open HTML to Markdown Converter &rarr;
+          </Link>
+        </div>
+      </div>
+
+      {/* High-Converting AutoRTL Pro Product Banner */}
+      <AutoRTLPluginBanner />
 
       {/* 1200+ Words Technical SEO Guide */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">
@@ -189,11 +211,11 @@ export default function TextToVectorPage() {
             3. Privacy & Performance Advantages of In-Browser Processing
           </h3>
           <p>
-            Traditional online font converters often require users to upload
-            proprietary <code>.ttf</code> or <code>.otf</code> files to remote
-            cloud servers, posing significant security and copyright risks when
-            working with licensed commercial typefaces or confidential brand
-            assets.
+            Traditional online font converters often frequently require users to
+            upload proprietary <code>.ttf</code> or <code>.otf</code> files to
+            remote cloud servers, posing significant security and copyright
+            risks when working with licensed commercial typefaces or
+            confidential brand assets.
           </p>
           <p>
             Our tool operates entirely client-side using WebAssembly and modern
@@ -220,6 +242,19 @@ export default function TextToVectorPage() {
             vectorized Arabic path automatically inherits surrounding CSS color
             definitions, making it effortlessly themeable via Tailwind CSS or
             standard CSS variables.
+          </p>
+          <p>
+            If you are documenting component libraries, writing GitHub{" "}
+            <code>README.md</code> files, or migrating formatted web specs into
+            static MDX docs, you can also use our{" "}
+            <Link
+              href="/tools/rich-text-to-markdown/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              Rich Text &amp; HTML to Markdown converter
+            </Link>{" "}
+            to turn pasted Google Docs, Word drafts, or raw HTML snippets into
+            clean, lightweight Markdown syntax.
           </p>
           <p>
             If your source material originates from scanned paper documents or
