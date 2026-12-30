@@ -211,6 +211,17 @@ export default function KashidaArPage() {
             مسبقاً، مما يتيح للمصمم نسخ ولصقه في أداة الكتابة داخل Photoshop أو
             Figma دون القلق حول تفكك الحروف أو تغير اتجاه النص.
           </p>
+          <p>
+            كما يمكنك الاستماع إلى نطق العبارات أو النصوص العربية والإنجليزية
+            والفرنسية مباشرة في المتصفح عبر{" "}
+            <Link
+              href="/ar/tools/text-to-speech/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              أداة تحويل النص إلى كلام
+            </Link>{" "}
+            لمراجعة الصياغة والوضوح الصوتي قبل اعتمادها.
+          </p>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
             الأسئلة الشائعة (FAQ) حول التطويل والكشيدة

@@ -199,6 +199,18 @@ export default function ArabicTextNormalizerEnPage() {
             engine processes images entirely within your browser for full data
             privacy.
           </p>
+          <p>
+            Once you extract or normalize your text, you can listen to how the
+            Arabic, English, or French phrasing sounds aloud directly in your
+            browser using our{" "}
+            <Link
+              href="/tools/text-to-speech/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              Text to Speech tool
+            </Link>
+            .
+          </p>
 
           <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
             Frequently Asked Questions (FAQ)

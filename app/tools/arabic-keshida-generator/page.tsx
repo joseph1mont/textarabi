@@ -252,9 +252,17 @@ export default function KeshidaGeneratorPage() {
             >
               OCR image extractor
             </Link>{" "}
-            or use our all-in-one text normalizer suite. Once your headings and
-            body copy are formatted, you can also run rich drafts from Google
-            Docs or Word through our{" "}
+            or use our all-in-one text normalizer suite. You can also listen to
+            how your Arabic, English, or French copy reads aloud in the browser
+            using our{" "}
+            <Link
+              href="/tools/text-to-speech/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              Text to Speech tool
+            </Link>
+            , and once your drafts are ready, run rich text from Google Docs or
+            Word through our{" "}
             <Link
               href="/tools/rich-text-to-markdown/"
               className="text-blue-600 font-semibold underline hover:text-blue-800"

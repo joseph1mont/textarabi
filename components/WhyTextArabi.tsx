@@ -1,18 +1,15 @@
+// file path: components/WhyTextArabi.tsx
 "use client";
 
 import React from "react";
 import {
   HelpCircle,
   ShieldCheck,
-  Zap,
-  Globe,
-  FileText,
   Languages,
   Cpu,
   CheckCircle2,
 } from "lucide-react";
 
-// تعريف الـ Props لدعم المتغير اللغوي بأمان مع TypeScript
 interface WhyTextArabiProps {
   lang?: "ar" | "en";
 }
@@ -20,7 +17,6 @@ interface WhyTextArabiProps {
 export function WhyTextArabi({ lang = "ar" }: WhyTextArabiProps) {
   const isAr = lang === "ar";
 
-  // مصفوفة الأسئلة الشائعة المترجمة بالكامل مع دمج الكلمات المفتاحية طويلة الذيل (Long-tail Keywords) لـ AdSense & SEO
   const faqs = isAr
     ? [
         {
@@ -75,7 +71,6 @@ export function WhyTextArabi({ lang = "ar" }: WhyTextArabiProps) {
         },
       ];
 
-  // النصوص الثابتة للبطاقات والعناوين
   const content = {
     title: isAr
       ? "الأسئلة الشائعة وحلول معالجة النصوص"
@@ -170,7 +165,7 @@ export function WhyTextArabi({ lang = "ar" }: WhyTextArabiProps) {
         {/* الخدمة 3: التشكيل التلقائي والـ API */}
         <div className="bg-white p-5 border border-slate-200/60 rounded-2xl flex gap-4 items-start shadow-2xs">
           <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-            <FileText className="w-5 h-5" />
+            <Cpu className="w-5 h-5" />
           </div>
           <div>
             <h3

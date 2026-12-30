@@ -7,7 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Send, CheckCircle2, ArrowLeft, ShieldCheck, Zap } from "lucide-react";
+import {
+  Send,
+  CheckCircle2,
+  ArrowLeft,
+  ShieldCheck,
+  Zap,
+  Building2,
+  Lock,
+} from "lucide-react";
 
 export default function ContactFormEN() {
   const [formState, setFormState] = useState({
@@ -18,17 +26,48 @@ export default function ContactFormEN() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage("");
 
-    // Smooth UI transition for form submission simulation
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "e467fd3a-2778-48f2-9cad-62f3521515c4",
+          name: formState.name,
+          email: formState.email,
+          subject: formState.subject,
+          message: formState.message,
+          from_name: "TextArabi Contact Support",
+        }),
+      });
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    setFormState({ name: "", email: "", subject: "", message: "" });
+      const result = await response.json();
+      if (result.success) {
+        setIsSuccess(true);
+        setFormState({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setErrorMessage(
+          result.message ||
+            "An error occurred while sending your message. Please try again later.",
+        );
+      }
+    } catch (error) {
+      console.error("Web3Forms Server Error:", error);
+      setErrorMessage(
+        "An error occurred while connecting to the mail server. Please try again later.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const jsonLd = [
@@ -63,7 +102,7 @@ export default function ContactFormEN() {
 
   return (
     <div
-      className="w-full bg-slate-50/60 min-h-screen py-12 md:py-16"
+      className="w-full bg-slate-50/60 min-h-screen py-12 md:py-16 text-slate-800"
       dir="ltr"
     >
       {/* Schema.org Structured Data */}
@@ -97,8 +136,11 @@ export default function ContactFormEN() {
               </h1>
               <p className="text-slate-600 leading-relaxed text-sm md:text-base">
                 Have a new script feature optimization suggestion or need to
-                report a layout alignment bug? We are always ready to assist the
-                Arabic web layout ecosystem.
+                report a layout alignment bug? TextArabi is operated by{" "}
+                <span className="font-semibold text-slate-900">
+                  Freelance Web Design USA LLC
+                </span>
+                . We are always ready to assist the Arabic web layout ecosystem.
               </p>
             </div>
 
@@ -116,7 +158,14 @@ export default function ContactFormEN() {
                 <p className="text-xs md:text-sm text-slate-500 leading-relaxed">
                   All parsing scripts run entirely inside your client-side
                   sandbox runtime. Contact details are solely used to resolve
-                  issues and are never processed externally.
+                  issues in accordance with our{" "}
+                  <Link
+                    href="/privacy-policy"
+                    className="text-blue-600 hover:underline"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
@@ -134,6 +183,25 @@ export default function ContactFormEN() {
                   Our developer teams evaluate tickets iteratively across
                   timeframes. Technical inquiries typically receive updates
                   within a 24–48 hour turnaround.
+                </p>
+              </div>
+            </div>
+
+            {/* Publisher Trust Info */}
+            <div className="border border-slate-200/80 bg-white rounded-xl shadow-xs p-4 flex items-start gap-4">
+              <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0 mt-0.5">
+                <Building2 className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm md:text-base mb-0.5">
+                  Publisher Credentials
+                </h3>
+                <p className="text-xs md:text-sm text-slate-500 leading-relaxed">
+                  Learn more about our editorial and software standards on our{" "}
+                  <Link href="/about" className="text-blue-600 hover:underline">
+                    About &amp; Publisher page
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
@@ -157,7 +225,7 @@ export default function ContactFormEN() {
                   </p>
                   <Button
                     variant="outline"
-                    className="border-slate-200 hover:bg-slate-50 font-bold px-5 cursor-pointer rounded-xl text-slate-700"
+                    className="border-slate-200 hover:bg-slate-50 font-bold px-5 cursor-pointer rounded-xl text-slate-700 transition-colors"
                     onClick={() => setIsSuccess(false)}
                   >
                     Submit Another Inquiry
@@ -249,6 +317,12 @@ export default function ContactFormEN() {
                       className="border-slate-200 focus-visible:ring-blue-500 bg-slate-50/30 rounded-lg text-sm resize-none min-h-[140px] leading-relaxed"
                     />
                   </div>
+
+                  {errorMessage && (
+                    <p className="text-sm font-semibold text-rose-600 animate-in fade-in duration-150">
+                      {errorMessage}
+                    </p>
+                  )}
 
                   {/* Premium Styled Shadcn Interactive Submission Trigger */}
                   <Button

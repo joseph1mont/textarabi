@@ -65,7 +65,7 @@ export default function VectorTextArPage() {
         <h1 className="text-3xl lg:text-4xl font-extrabold text-slate-900 font-cairo mb-3">
           مُحول النصوص والكلمات العربية إلى متجهات SVG
         </h1>
-        <p className="text-slate-600 font-tajawal text-base max-w-3xl">
+        <p className="text-slate-600 font-tajawal text-base max-w-3xl leading-relaxed">
           حول النصوص والعبارات العربية إلى أكواد رسم متجهة (SVG Vectors) قياسية
           ونظيفة. أداة مثالية للمطورين والمصممين لبناء الشعارات، واجهات الويب،
           والتطبيقات الرقمية المتجاوبة دون الالتزام بملفات الخطوط الثقيلة.
@@ -113,19 +113,18 @@ export default function VectorTextArPage() {
             تعتبر صيانة وعرض النصوص العربية في واجهات الويب الحديثة تحدياً
             هندسياً مستمراً. يعاني العديد من المطورين من مشكلة تأخر تحميل الخطوط
             (FOUT/FOIT)، أو عدم انضباط اتجاه النصوص ثنائية الاتجاه (BiDi)، أو
-            انفكاك الحروف في بعض الأنظمة والأنماط المعقدة. يمثل تحويل النصوص
-            الهامة إلى <strong>متجهات SVG</strong> حلاً جذرياً يضمن ثبات الشكل
-            البصري وأعلى مستويات الأداء.
+            انفكاك الحروف في بعض الأنظمة والأنماط المعقدة.
           </p>
           <p>
-            تولّد أداة <strong>TextArabi</strong> أكواد SVG معيارية خفيفة الوزن
-            مصممة خصيصاً للاندماج مع بيئات العمل الحديثة مثل Next.js، React،
-            وVue.js.
+            يمثل تحويل النصوص الهامة إلى <strong>متجهات SVG</strong> حلاً جذرياً
+            يضمن ثبات الشكل البصري وأعلى مستويات الأداء. تولّد أداة{" "}
+            <strong>TextArabi</strong> أكواد SVG معيارية خفيفة الوزن مصممة
+            خصيصاً للاندماج مع بيئات العمل الحديثة مثل Next.js، React، وVue.js.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             1. تسريع مؤشرات أداء الويب (Core Web Vitals)
-          </h3>
+          </h2>
           <p>
             تحميل ملفات الخطوط العربية الشاملة قد يستنزف مئات الكيلوبايتات نظراً
             لكثرة أشكال الحروف والسياقات الإملائية. عند استخدام SVG للعناوين
@@ -134,9 +133,9 @@ export default function VectorTextArPage() {
             <code>Largest Contentful Paint (LCP)</code>.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             2. المرونة البرمجية والتنسيق عبر CSS وTailwind
-          </h3>
+          </h2>
           <p>
             الأكواد الناتجة عن الأداة قابلة للتعديل والتحكم الكامل عبر تنسيقات
             CSS. يمكنك تغيير لون التعبئة (<code>fill</code>)، ألوان الحدود (
@@ -148,9 +147,9 @@ export default function VectorTextArPage() {
 </svg>`}
           </pre>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             3. معالجة الحروف المقلوبة والمعكوسة في برامج المونتاج
-          </h3>
+          </h2>
           <p>
             إذا كنت تواجه أخطاء في المونتاج أو برامج التصميم الهندسية التي لا
             تدعم اتجاه الكتابة من اليمين إلى اليسار (RTL)، يمكنك تجهيز النص
@@ -162,8 +161,19 @@ export default function VectorTextArPage() {
               منقي ومعالج النصوص العربية
             </Link>{" "}
             ثم تحويله إلى متجه SVG لاستيراده كرمز رسومي ثابت داخل البرامج دون
-            أدنى تشويه. وعند إعداد مستندات التوثيق الفنية أو ملفات الـ{" "}
-            <code>README.md</code> الخاصة بمشروعك، استعن بـ{" "}
+            أدنى تشويه.
+          </p>
+          <p>
+            وإذا أردت مراجعة نطق العبارات أو النصوص العربية والإنجليزية
+            والفرنسية صوتياً قبل اعتمادها في واجهتك أو تصميمك، يمكنك الاستعانة
+            بـ{" "}
+            <Link
+              href="/ar/tools/text-to-speech/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              أداة تحويل النص إلى كلام في المتصفح
+            </Link>
+            ، كما يمكنك استخدام{" "}
             <Link
               href="/ar/tools/rich-text-to-markdown/"
               className="text-blue-600 font-semibold underline hover:text-blue-800"
@@ -173,16 +183,39 @@ export default function VectorTextArPage() {
             لتحويل المسودات المكتوبة إلى بنية ماركدون قياسية ونظيفة.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             4. الأمان والعمليات المحلية داخل المتصفح
-          </h3>
+          </h2>
           <p>
             مثل جميع أدوات منصتنا، تعتمد عملية التوليد والرسم بالكامل على محرك
             Client-Side محلي في متصفحك. لا يتم إرسال نصوصك أو نصوص عملائك لأي
             سيرفرات خارجية، مما يحافظ على سرية البيانات والتصاميم الحصرية.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <div className="mt-8 pt-6 border-t border-slate-200">
+            <p className="text-sm text-slate-600">
+              هذه الأداة مطورة ضمن منصة <strong>TextArabi</strong> بواسطة{" "}
+              <Link
+                href="/ar/about"
+                className="text-blue-600 font-semibold underline hover:text-blue-800"
+              >
+                المهندس جوزيف توماس
+              </Link>{" "}
+              عبر شركة الاستشارات التقنية{" "}
+              <a
+                href="https://freelancewebdesignusa.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 font-semibold underline hover:text-blue-800 font-sans"
+                dir="ltr"
+              >
+                Freelance Web Design USA LLC
+              </a>
+              .
+            </p>
+          </div>
+
+          <h3 className="text-xl font-bold text-slate-900 mt-10 mb-4">
             الأسئلة الشائعة (FAQ)
           </h3>
           <div className="space-y-4 my-6">

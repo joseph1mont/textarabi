@@ -10,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pythonArticleDate = new Date("2026-10-05T00:00:00.000Z");
   const typingTestDate = new Date("2026-10-20T00:00:00.000Z");
   const markdownToolDate = new Date("2026-11-12T00:00:00.000Z");
+  const workflowArticleDate = new Date("2026-11-20T00:00:00.000Z");
+  const plainRichMarkdownArticleDate = new Date("2026-12-09T00:00:00.000Z");
+  const keshidaArticleDate = new Date("2026-12-23T00:00:00.000Z");
+  const textToSpeechDate = new Date("2026-12-24T00:00:00.000Z");
+  const codeUnminifierDate = new Date("2026-12-30T00:00:00.000Z");
   const baseUrl = "https://textarabi.com";
 
   const slugs = [
@@ -50,6 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "canadian-bilingual-ocr-image-to-text-guide",
     "zero-dependency-svg-typography-generator",
     "typing-speed-test-wpm-guide",
+    "markdown-generator-file-upload-download-copy-paste-guide",
+    "convert-plain-rich-text-to-markdown-online",
+    "equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop",
   ];
 
   return [
@@ -68,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/`,
-      lastModified: pythonArticleDate,
+      lastModified: keshidaArticleDate,
       changeFrequency: "daily",
       priority: 0.9,
     },
@@ -104,7 +112,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/tools/rich-text-to-markdown/`,
-      lastModified: markdownToolDate,
+      lastModified: plainRichMarkdownArticleDate,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/tools/text-to-speech/`,
+      lastModified: textToSpeechDate,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/tools/code-unminifier/`,
+      lastModified: codeUnminifierDate,
       changeFrequency: "weekly",
       priority: 1.0,
     },
@@ -124,7 +144,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/ar/blog/`,
-      lastModified: pythonArticleDate,
+      lastModified: keshidaArticleDate,
       changeFrequency: "daily",
       priority: 0.9,
     },
@@ -178,7 +198,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/ar/tools/rich-text-to-markdown/`,
-      lastModified: markdownToolDate,
+      lastModified: plainRichMarkdownArticleDate,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/ar/tools/text-to-speech/`,
+      lastModified: textToSpeechDate,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/ar/tools/code-unminifier/`,
+      lastModified: codeUnminifierDate,
       changeFrequency: "weekly",
       priority: 1.0,
     },
@@ -186,7 +218,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // English Blog Articles
     ...slugs.map((slug) => {
       let modDate = buildDate;
-      if (slug === "python-arabic-text-shaping-reportlab-matplotlib") {
+      if (
+        slug ===
+        "equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop"
+      ) {
+        modDate = keshidaArticleDate;
+      } else if (slug === "convert-plain-rich-text-to-markdown-online") {
+        modDate = plainRichMarkdownArticleDate;
+      } else if (
+        slug === "markdown-generator-file-upload-download-copy-paste-guide"
+      ) {
+        modDate = workflowArticleDate;
+      } else if (slug === "python-arabic-text-shaping-reportlab-matplotlib") {
         modDate = pythonArticleDate;
       } else if (
         slug === "how-to-architect-dual-language-rtl-ltr-nextjs-apps"
@@ -209,7 +252,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Arabic Blog Articles
     ...slugs.map((slug) => {
       let modDate = buildDate;
-      if (slug === "python-arabic-text-shaping-reportlab-matplotlib") {
+      if (
+        slug ===
+        "equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop"
+      ) {
+        modDate = keshidaArticleDate;
+      } else if (slug === "convert-plain-rich-text-to-markdown-online") {
+        modDate = plainRichMarkdownArticleDate;
+      } else if (
+        slug === "markdown-generator-file-upload-download-copy-paste-guide"
+      ) {
+        modDate = workflowArticleDate;
+      } else if (slug === "python-arabic-text-shaping-reportlab-matplotlib") {
         modDate = pythonArticleDate;
       } else if (
         slug === "how-to-architect-dual-language-rtl-ltr-nextjs-apps"

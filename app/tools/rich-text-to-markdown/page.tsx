@@ -249,6 +249,18 @@ export default function RichTextToMarkdownPage() {
               </Link>{" "}
               when polishing final typography.
             </li>
+            <li>
+              <strong>Converting Plain Text Notes and Delimited Tables:</strong>{" "}
+              If you are starting from unformatted scratchpad notes, CSV or
+              tab-separated rows, or mixed English and Arabic drafts, follow our{" "}
+              <Link
+                href="/blog/convert-plain-rich-text-to-markdown-online/"
+                className="text-blue-600 font-semibold underline hover:text-blue-800"
+              >
+                guide to converting plain and rich text to Markdown online
+              </Link>{" "}
+              for step-by-step table formatting and RTL cleanup tips.
+            </li>
           </ul>
 
           <h3 className="text-xl font-bold text-slate-900 pt-4 font-cairo">
@@ -374,7 +386,19 @@ export default function RichTextToMarkdownPage() {
             </div>
           </div>
 
-          <p className="pt-4 text-sm text-slate-500">
+          <p className="pt-4 text-sm text-slate-600">
+            Want step-by-step examples for plain text, spreadsheet tables, and
+            bilingual RTL workflows? Read our{" "}
+            <Link
+              href="/blog/convert-plain-rich-text-to-markdown-online/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              Complete Guide to Converting Plain and Rich Text to Markdown
+            </Link>
+            .
+          </p>
+
+          <p className="pt-2 text-sm text-slate-500">
             Looking for the official syntax reference? Review the{" "}
             <a
               href="https://spec.commonmark.org/"

@@ -1,3 +1,4 @@
+// file path: app/ar/%28legal-ar%29/contact/page.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -6,35 +7,117 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Send, CheckCircle2, ArrowRight, ShieldCheck, Zap } from "lucide-react";
+import {
+  Send,
+  CheckCircle2,
+  ArrowRight,
+  ShieldCheck,
+  Zap,
+  Building2,
+} from "lucide-react";
 
 export default function ContactFormAR() {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
-    subject: "",
+    subject: "الدعم الفني للأدوات",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage("");
 
-    // Mock API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "e467fd3a-2778-48f2-9cad-62f3521515c4",
+          name: formState.name,
+          email: formState.email,
+          subject: formState.subject,
+          message: formState.message,
+          from_name: "TextArabi Arabic Contact Support",
+        }),
+      });
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    setFormState({ name: "", email: "", subject: "", message: "" });
+      const result = await response.json();
+      if (result.success) {
+        setIsSuccess(true);
+        setFormState({
+          name: "",
+          email: "",
+          subject: "الدعم الفني للأدوات",
+          message: "",
+        });
+      } else {
+        setErrorMessage(
+          result.message ||
+            "حدث خطأ غير متوقع أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى.",
+        );
+      }
+    } catch (error) {
+      console.error("Web3Forms Server Error:", error);
+      setErrorMessage(
+        "حدث خطأ في الاتصال بالخادم. يرجى التحقق من اتصالك والمحاولة لاحقاً.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      name: "الاتصال بالدعم الفني | تيكست عربي",
+      description:
+        "تواصل مع دعم تيكست عربي لتقديم مقترحات تحسين ميزات معالجة النصوص أو الإبلاغ عن أخطاء التنسيق.",
+      url: "https://textarabi.com/ar/contact",
+      inLanguage: "ar",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "الرئيسية",
+          item: "https://textarabi.com/ar",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "اتصل بنا",
+          item: "https://textarabi.com/ar/contact",
+        },
+      ],
+    },
+  ];
 
   return (
     <div
-      className="max-w-5xl mx-auto px-4 py-12 md:py-16 font-tajawal"
+      className="max-w-5xl mx-auto px-4 py-12 md:py-16 font-tajawal text-slate-800"
       dir="rtl"
     >
+      {/* Schema.org Structured Data */}
+      {jsonLd.map((schema, index) => (
+        <script
+          key={`contact-ar-jsonld-${index}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
+
       {/* Back to Application Link (Fixed arrow direction for RTL) */}
       <div className="mb-8">
         <Link
@@ -56,8 +139,11 @@ export default function ContactFormAR() {
             </h1>
             <p className="text-slate-600 leading-relaxed text-sm md:text-base">
               هل لديك اقتراح لتحسين ميزات تحرير النصوص أو تود الإبلاغ عن مشكلة
-              في محاذاة وتنسيق المظهر؟ نحن هنا دائماً لمساعدة وتطوير منظومة
-              الويب العربية وتصحيح واجهاتها.
+              في تنسيق وواجهات الويب؟ موقع تيكست عربي يُدار بواسطة شركة{" "}
+              <span className="font-sans font-semibold" dir="ltr">
+                Freelance Web Design USA LLC
+              </span>
+              . نحن هنا دائماً لمساعدة وتطوير منظومة الويب العربية.
             </p>
           </div>
 
@@ -74,8 +160,14 @@ export default function ContactFormAR() {
               </h3>
               <p className="text-xs md:text-sm text-slate-500 leading-relaxed">
                 تشتغل جميع برمجيات المعالجة بالكامل محلياً داخل بيئة تشغيل
-                جهازك. تُستخدم بيانات الاتصال فقط لحل استفسارك ولا يتم استخدامها
-                خارجياً على الإطلاق.
+                جهازك. تُستخدم بيانات الاتصال فقط لحل استفسارك وفقاً لـ{" "}
+                <Link
+                  href="/ar/privacy-policy"
+                  className="text-blue-600 hover:underline"
+                >
+                  سياسة الخصوصية
+                </Link>
+                .
               </p>
             </div>
           </div>
@@ -87,12 +179,34 @@ export default function ContactFormAR() {
             </div>
             <div>
               <h3 className="font-bold text-slate-900 text-sm md:text-base mb-0.5">
-                سرعة استجابة المحرك
+                سرعة الاستجابة والرد
               </h3>
               <p className="text-xs md:text-sm text-slate-500 leading-relaxed">
                 تقوم فرق التطوير بمراجعة التذاكر دورياً وبشكل متكرر. تتلقى
                 الاستفسارات التقنية تحديثات وإجابات في غضون 24 إلى 48 ساعة عمل
                 كحد أقصى.
+              </p>
+            </div>
+          </div>
+
+          {/* Publisher Trust Info */}
+          <div className="border border-slate-200/80 bg-white rounded-xl shadow-xs p-4 flex items-start gap-4">
+            <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0 mt-0.5">
+              <Building2 className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 text-sm md:text-base mb-0.5">
+                معلومات الناشر والاعتماد
+              </h3>
+              <p className="text-xs md:text-sm text-slate-500 leading-relaxed">
+                تعرف على الخلفية الهندسية ومعايير الجودة عبر{" "}
+                <Link
+                  href="/ar/about"
+                  className="text-blue-600 hover:underline"
+                >
+                  صفحة من نحن ومعلومات الناشر
+                </Link>
+                .
               </p>
             </div>
           </div>
@@ -131,13 +245,13 @@ export default function ContactFormAR() {
                       htmlFor="name"
                       className="text-slate-700 font-bold text-sm"
                     >
-                      الاسم الكامل
+                      الاسم الكامل / المعرف البرمجي
                     </Label>
                     <Input
                       id="name"
                       type="text"
                       required
-                      placeholder="مثال: محمد أحمد"
+                      placeholder="مثال: أحمد المطور"
                       value={formState.name}
                       onChange={(e) =>
                         setFormState({ ...formState, name: e.target.value })
@@ -157,7 +271,7 @@ export default function ContactFormAR() {
                       id="email"
                       type="email"
                       required
-                      placeholder="name@example.com"
+                      placeholder="name@domain.com"
                       value={formState.email}
                       onChange={(e) =>
                         setFormState({ ...formState, email: e.target.value })
@@ -168,25 +282,36 @@ export default function ContactFormAR() {
                   </div>
                 </div>
 
-                {/* Subject Line */}
+                {/* Subject Line Selection */}
                 <div className="space-y-2">
                   <Label
                     htmlFor="subject"
                     className="text-slate-700 font-bold text-sm"
                   >
-                    عنوان الموضوع
+                    تصنيف رسالتك
                   </Label>
-                  <Input
+                  <select
                     id="subject"
-                    type="text"
-                    required
-                    placeholder="مثال: طلب ميزة لمحرك تحليل علامات التشكيل العربية"
+                    name="subject"
                     value={formState.subject}
                     onChange={(e) =>
                       setFormState({ ...formState, subject: e.target.value })
                     }
-                    className="h-11 border-slate-200 focus-visible:ring-blue-500 bg-slate-50/30 rounded-lg text-sm"
-                  />
+                    className="w-full h-11 bg-slate-50/30 border border-slate-200 rounded-lg px-3 text-sm text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-bold"
+                  >
+                    <option value="الدعم الفني للأدوات">
+                      الدعم الفني للموقع والأدوات
+                    </option>
+                    <option value="الإبلاغ عن خطأ برمجي">
+                      الإبلاغ عن خطأ في معالجة النصوص
+                    </option>
+                    <option value="امتثال أدسنس والشراكات">
+                      استفسار تجاري أو امتثال أدسنس
+                    </option>
+                    <option value="اقتراح تطويري">
+                      اقتراح إضافة محرك أو ميزة جديدة
+                    </option>
+                  </select>
                 </div>
 
                 {/* Message Content */}
@@ -200,7 +325,7 @@ export default function ContactFormAR() {
                   <Textarea
                     id="message"
                     required
-                    placeholder="يرجى وصف أفكار التحسين أو مشاركة سجلات أخطاء البرامج بوضوح..."
+                    placeholder="يرجى وصف أفكار التحسين أو مشاركة تفاصيل المشكلة التقنية بوضوح..."
                     rows={5}
                     value={formState.message}
                     onChange={(e) =>
@@ -209,6 +334,12 @@ export default function ContactFormAR() {
                     className="border-slate-200 focus-visible:ring-blue-500 bg-slate-50/30 rounded-lg text-sm resize-none min-h-[140px] leading-relaxed"
                   />
                 </div>
+
+                {errorMessage && (
+                  <p className="text-sm font-semibold text-rose-600 animate-in fade-in duration-150">
+                    {errorMessage}
+                  </p>
+                )}
 
                 {/* Submit Button */}
                 <Button
@@ -221,7 +352,7 @@ export default function ContactFormAR() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>إرسال الرسالة</span>
+                      <span>إرسال الرسالة بشكل آمن</span>
                     </>
                   )}
                 </Button>

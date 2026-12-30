@@ -9,6 +9,8 @@ import {
   Cpu,
   Database,
   FileText,
+  Layers,
+  CheckCircle2,
 } from "lucide-react";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import { WhyTextArabi } from "@/components/WhyTextArabi";
@@ -78,6 +80,32 @@ export default function EnglishHomePage() {
           </span>
         </div>
       </div>
+
+      {/* Editorial Introduction Context (AdSense / Mediavine Content Depth Buffer) */}
+      <section className="mb-10 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-2xs">
+        <h2 className="text-xl font-black text-slate-900 mb-3 tracking-tight">
+          Why Professional Arabic Typography Requires Specialized Processing
+        </h2>
+        <div className="space-y-4 text-slate-600 text-sm leading-relaxed">
+          <p>
+            Working with Arabic script across digital publishing platforms,
+            content management systems, and graphic design suites presents
+            unique technical hurdles. Because Arabic is written from right to
+            left (RTL) and features complex contextual glyph shaping where
+            letters change form depending on their position in a word, standard
+            Western text processors frequently render strings backward or with
+            disconnected letters.
+          </p>
+          <p>
+            Furthermore, the presence of diacritics (Tashkeel) such as Fatha,
+            Damma, Kasra, and Shadda introduces multi-byte encoding layers that
+            impact database indexing, search query matching, and accurate
+            word-count metrics. TextArabi bridges this gap by offering instant,
+            client-side utilities designed specifically for engineers,
+            translators, and content creators.
+          </p>
+        </div>
+      </section>
 
       {/* English Utility Panel Workspace Grid */}
       <TextUtilityPanel initialMode="strip" lang="en" />
@@ -221,8 +249,8 @@ export default function EnglishHomePage() {
               Featured Technical Guides & Articles
             </h2>
             <p className="text-xs md:text-sm text-slate-500 mt-1">
-              Here is exactly how engineering tutorials on Arabic typography,
-              database normalization, and SEO.
+              Explore expert engineering tutorials on Arabic typography,
+              database normalization, and SEO best practices.
             </p>
           </div>
           <Link

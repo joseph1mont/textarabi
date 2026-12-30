@@ -63,7 +63,7 @@ export default function AboutEN() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 font-sans">
+    <article className="max-w-4xl mx-auto px-4 py-12 font-sans">
       {/* Schema.org Structured Data */}
       {jsonLd.map((schema, index) => (
         <script
@@ -73,64 +73,104 @@ export default function AboutEN() {
         />
       ))}
 
-      <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
-        <h1 className="text-3xl font-black mb-6">About Eng. Joseph Thomas</h1>
-        <p className="text-lg text-slate-700 mb-6">
+      <div className="bg-white border border-slate-200 rounded-2xl p-8 md:p-12 shadow-sm">
+        <h1 className="text-3xl md:text-4xl font-black mb-6 text-slate-900 tracking-tight">
+          About Eng. Joseph Thomas
+        </h1>
+
+        <p className="text-lg text-slate-700 mb-4 leading-relaxed">
           I am Eng. Joseph Thomas, a Computer Science Engineer and graduate of
-          Aleppo University. With a career spanning over 25 years, I have been
-          deeply involved in web development and SEO since 1999. My professional
-          journey includes serving as an IT instructor at Aleppo University,
-          where I shared my technical knowledge with the next generation of
-          engineers.
+          Aleppo University. With a professional career spanning over 25 years,
+          I have been deeply immersed in full-stack software development, web
+          engineering, and search engine optimization since 1999.
         </p>
 
-        <h2 className="text-2xl font-bold mb-4">
+        <p className="text-lg text-slate-700 mb-6 leading-relaxed">
+          My professional journey includes serving as an IT instructor at Aleppo
+          University, where I taught foundational and advanced programming
+          concepts to the next generation of software engineers. Later academic
+          and professional experiences at Concordia University in Montreal
+          further broadened my perspective on multilingual and cross-cultural
+          digital architectures.
+        </p>
+
+        <h2 className="text-2xl font-bold mb-4 text-slate-900 mt-8">
           Technical & Linguistic Expertise
         </h2>
-        <ul className="list-disc pl-6 space-y-2 mb-6 text-slate-700">
+
+        <p className="text-slate-700 mb-4 leading-relaxed">
+          TextArabi.com was built to solve complex hurdles in Arabic typography,
+          unicode normalization, and web performance. My core engineering focus
+          areas include:
+        </p>
+
+        <ul className="list-disc pl-6 space-y-3 mb-6 text-slate-700 leading-relaxed">
           <li>
             <strong>Academic Background:</strong> Former IT Instructor at Aleppo
-            University and CS Engineering graduate.
+            University holding a Bachelor of Science in Computer Science.
           </li>
           <li>
-            <strong>Software Engineering:</strong> Extensive experience in Adobe
-            Suite and full-stack web development.
+            <strong>Software & Web Engineering:</strong> Advanced mastery of
+            full-stack architectures, Next.js, React, database management, and
+            enterprise API synchronization.
           </li>
           <li>
-            <strong>Linguistic Mastery:</strong> Specialist in Arabic grammar,
-            vocalization (Tashkeel), and algorithmic text processing.
+            <strong>Arabic Linguistic Processing:</strong> Algorithmic text
+            shaping, diacritics (Tashkeel) handling, Keshida/Tatweel spacing
+            rules, and Right-to-Left (RTL) rendering optimization.
           </li>
           <li>
-            <strong>Multilingual Background:</strong> With academic experience
-            at Concordia University in Montreal, I bring a unique cross-cultural
-            perspective to web design, specializing in bilingual (AR/EN/FR)
-            architectures.
+            <strong>Performance & SEO:</strong> Core Web Vitals optimization,
+            advanced Schema markup implementation, and rigorous technical SEO
+            audits.
           </li>
         </ul>
 
-        <div className="bg-blue-50 p-6 rounded-xl border border-blue-100">
-          <h3 className="font-bold text-blue-900 mb-2">My Mission</h3>
-          <p className="text-slate-700">
+        <h2 className="text-2xl font-bold mb-4 text-slate-900 mt-8">
+          Editorial Integrity & Accuracy Standards
+        </h2>
+
+        <p className="text-slate-700 mb-4 leading-relaxed">
+          Every tool, converter, and technical guide published on TextArabi is
+          meticulously tested against real-world developer workflows. We adhere
+          to strict engineering and editorial standards to ensure that code
+          snippets, normalization algorithms, and OCR utilities deliver exact,
+          reliable results.
+        </p>
+
+        <p className="text-slate-700 mb-6 leading-relaxed">
+          If you encounter any edge cases, bugs, or normalization discrepancies
+          in our tools, we encourage rigorous feedback so our technical
+          resources remain continuously updated and accurate.
+        </p>
+
+        <div className="bg-blue-50 p-6 rounded-xl border border-blue-100 my-8">
+          <h3 className="font-bold text-blue-900 mb-2 text-lg">My Mission</h3>
+          <p className="text-slate-700 leading-relaxed">
             I leverage my academic background and 25 years of industry
-            experience to provide precision tools for text processing. From SEO
-            audits to resolving complex RTL (Right-to-Left) typography issues, I
-            am dedicated to engineering robust, high-performance digital
-            solutions.
+            experience to provide precision developer utilities for Arabic text
+            processing. From optimizing Core Web Vitals to solving intricate RTL
+            layout challenges, my goal is to engineer high-performance digital
+            tools that empower developers worldwide.
           </p>
         </div>
 
-        <div className="mt-8 pt-6 border-t">
-          <p>Learn more about my professional services:</p>
+        <div className="mt-8 pt-6 border-t border-slate-200">
+          <p className="text-slate-700 mb-2">
+            Explore my professional software consulting and custom web design
+            services:
+          </p>
           <Link
             href="https://freelancewebdesignusa.com/"
-            className="text-blue-600 font-bold hover:underline"
+            className="text-blue-600 font-bold hover:underline inline-flex items-center gap-1"
             target="_blank"
             rel="noopener noreferrer"
           >
-            https://freelancewebdesignusa.com/
+            Freelance Web Design USA LLC
+            <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

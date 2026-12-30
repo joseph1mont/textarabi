@@ -2,7 +2,15 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, Scale, ShieldAlert, FileText, Ban } from "lucide-react";
+import {
+  ArrowLeft,
+  Scale,
+  ShieldAlert,
+  FileText,
+  Ban,
+  FileCheck,
+  Mail,
+} from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Terms of Service | TextArabi",
@@ -14,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsOfServiceEN() {
-  const lastUpdated = "May 28, 2026";
+  const lastUpdated = "November 15, 2026";
 
   const jsonLd = [
     {
@@ -72,7 +80,7 @@ export default function TermsOfServiceEN() {
           </Link>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-xs p-6 md:p-10 space-y-8">
+        <article className="bg-white border border-slate-200 rounded-2xl shadow-xs p-6 md:p-10 space-y-8">
           {/* Document Header */}
           <div className="border-b border-slate-100 pb-6">
             <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
@@ -84,103 +92,137 @@ export default function TermsOfServiceEN() {
           </div>
 
           <p className="text-sm md:text-base text-slate-600 leading-relaxed">
-            Welcome to TextArabi. By accessing or using our website located at{" "}
+            Welcome to TextArabi, accessible from{" "}
             <Link
               href="https://textarabi.com"
               className="text-blue-600 hover:underline"
             >
               textarabi.com
-            </Link>
-            , you agree to be bound by these Terms of Service. If you do not
-            agree to all of these terms, do not access or use our client-side
-            platform engines.
+            </Link>{" "}
+            and operated by Freelance Web Design USA LLC. By accessing or using
+            our website and client-side platform engines, you agree to be bound
+            by these Terms of Service. If you do not agree to all of these
+            terms, do not access or use our web utilities.
           </p>
 
           {/* Section 1 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <Scale className="w-5 h-5 text-blue-600" />
+              <Scale className="w-5 h-5 text-blue-600 shrink-0" />
               <h2>1. Agreement to Terms</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
               These Terms constitute a legally binding agreement made between
-              you, whether personally or on behalf of an entity, and TextArabi,
-              concerning your access to and use of our web tools. You agree that
-              by accessing the site, you have read, understood, and agreed to be
-              bound by all of these terms.
+              you, whether personally or on behalf of an entity, and Freelance
+              Web Design USA LLC concerning your access to and use of TextArabi.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              You agree that by accessing the site, you have read, understood,
+              and agreed to be bound by all of these terms.
             </p>
           </section>
 
           {/* Section 2 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <FileText className="w-5 h-5 text-blue-600" />
-              <h2>2. Intellectual Property Rights</h2>
+              <FileText className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>2. Intellectual Property Rights &amp; Licensing</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
               Unless otherwise indicated, the site, including all source code,
-              databases, functionality, software, website designs, audio, video,
-              text, photographs, and graphics on the site (collectively, the
-              &quot;Content&quot;) and the trademarks, service marks, and logos
-              contained therein are owned or controlled by us, and are protected
-              by copyright and trademark laws. The tools are provided to you
-              &quot;AS IS&quot; for your personal informational and functional
-              development use only.
+              databases, functionality, software, website designs, text,
+              photographs, and graphics (collectively, the &quot;Content&quot;)
+              and associated trademarks and logos are owned or controlled by us
+              and protected by copyright and trademark laws.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              Our tools are provided to you &quot;AS IS&quot; for your personal
+              informational and functional development use only.
             </p>
           </section>
 
           {/* Section 3 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <Ban className="w-5 h-5 text-blue-600" />
+              <Ban className="w-5 h-5 text-blue-600 shrink-0" />
               <h2>3. Prohibited Activities</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
               You may not access or use the site for any purpose other than that
               for which we make the platform available. Prohibited activities
-              include, but are not limited to: systematically retrieving data or
-              script assets to create or compile a database or software
-              application without written permission; bypassing or tampering
-              with client-side security layers; or overloading browser engine
-              scripts with malicious automated scraping loops.
+              include systematically retrieving data or script assets to compile
+              a database or software application without written permission.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              Additional violations include bypassing client-side security
+              layers or overloading browser engine scripts with malicious
+              automated scraping loops.
             </p>
           </section>
 
           {/* Section 4 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <ShieldAlert className="w-5 h-5 text-blue-600" />
-              <h2>4. Disclaimer of Warranties and Limitations of Liability</h2>
+              <ShieldAlert className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>4. Disclaimer of Warranties &amp; Limitation of Liability</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
-              This site is provided on an AS-IS and AS-AVAILABLE basis. You
-              agree that your use of the site and our tools will be at your sole
-              risk. To the fullest extent permitted by law, we disclaim all
-              warranties, express or implied, in connection with the site and
-              your use thereof. We make no warranties or representations about
-              the accuracy or completeness of the site’s formatting outputs,
-              engine parsing results, or layouts.
+              This site is provided on an AS-IS and AS-AVAILABLE basis. Your use
+              of the site and our tools is at your sole risk. To the fullest
+              extent permitted by law, we disclaim all warranties, express or
+              implied, in connection with the site and your use thereof.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              We make no warranties or representations about the accuracy or
+              completeness of the site’s formatting outputs, engine parsing
+              results, or layouts.
             </p>
           </section>
 
           {/* Section 5 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <span className="w-5 h-5 text-blue-600 flex items-center justify-center font-bold text-sm">
-                5.
-              </span>
-              <h2>Modifications and Site Interruptions</h2>
+              <FileCheck className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>5. Modifications and Site Interruptions</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
               We reserve the right to change, modify, or remove the contents of
               the site at any time or for any reason at our sole discretion
               without notice. We also reserve the right to modify or discontinue
-              all or part of the tools without notice at any time. We will not
-              be liable to you or any third party for any modification, price
-              change, suspension, or discontinuance of the site.
+              all or part of the tools without notice at any time.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              We will not be liable to you or any third party for any
+              modification, suspension, or discontinuance of the site.
             </p>
           </section>
-        </div>
+
+          {/* Section 6 */}
+          <section className="space-y-3 border-t border-slate-100 pt-6">
+            <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
+              <Mail className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>6. Governing Law &amp; Contact Information</h2>
+            </div>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              These Terms of Service are governed by and construed in accordance
+              with applicable laws. If you have any questions regarding these
+              terms, please reach out via our{" "}
+              <Link href="/about" className="text-blue-600 hover:underline">
+                About &amp; Publisher Information page
+              </Link>{" "}
+              or through our corporate portal at{" "}
+              <Link
+                href="https://freelancewebdesignusa.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:underline"
+              >
+                freelancewebdesignusa.com
+              </Link>
+              .
+            </p>
+          </section>
+        </article>
       </main>
     </div>
   );

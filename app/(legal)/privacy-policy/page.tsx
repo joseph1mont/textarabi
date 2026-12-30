@@ -2,7 +2,16 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, ShieldCheck, Cookie, Eye, Scale } from "lucide-react";
+import {
+  ArrowLeft,
+  ShieldCheck,
+  Cookie,
+  Eye,
+  Scale,
+  Megaphone,
+  Mail,
+  UserCheck,
+} from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | TextArabi",
@@ -14,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyEN() {
-  const lastUpdated = "May 28, 2026";
+  const lastUpdated = "November 15, 2026";
 
   const jsonLd = [
     {
@@ -72,7 +81,7 @@ export default function PrivacyPolicyEN() {
           </Link>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl shadow-xs p-6 md:p-10 space-y-8">
+        <article className="bg-white border border-slate-200 rounded-2xl shadow-xs p-6 md:p-10 space-y-8">
           {/* Document Header */}
           <div className="border-b border-slate-100 pb-6">
             <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
@@ -90,12 +99,13 @@ export default function PrivacyPolicyEN() {
               className="text-blue-600 hover:underline"
             >
               textarabi.com
-            </Link>
-            , the privacy of our visitors is one of our main priorities. This
-            Privacy Policy document outlines the types of information that is
-            collected and recorded by TextArabi and how we use it, specifically
-            concerning compliance with web monetization networks and advertising
-            partners like Google AdSense.
+            </Link>{" "}
+            and operated by Freelance Web Design USA LLC, the privacy of our
+            visitors is one of our primary commitments. This Privacy Policy
+            outlines the types of information collected and recorded by
+            TextArabi and how we use it in compliance with web monetization
+            networks and advertising partners, including Google AdSense and
+            Mediavine (Journey).
           </p>
 
           {/* Quick Pillars Grid */}
@@ -105,12 +115,12 @@ export default function PrivacyPolicyEN() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 text-sm mb-1">
+                <h3 className="font-bold text-slate-900 text-sm mb-1">
                   Local Processing
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-500 leading-normal">
-                  Your data remains client-side inside your browser engine. We
-                  do not store text inputs.
+                  Your text inputs remain client-side inside your browser
+                  engine. We do not store or transmit your processed text.
                 </p>
               </div>
             </div>
@@ -119,12 +129,12 @@ export default function PrivacyPolicyEN() {
                 <Cookie className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 text-sm mb-1">
-                  AdSense Cookies
-                </h4>
+                <h3 className="font-bold text-slate-900 text-sm mb-1">
+                  Advertising &amp; Analytics Cookies
+                </h3>
                 <p className="text-xs text-slate-500 leading-normal">
-                  Standard DART cookies serve contextual ads based on previous
-                  web interactions.
+                  Standard ad and engagement cookies serve contextual ads and
+                  measure site performance based on consent preferences.
                 </p>
               </div>
             </div>
@@ -133,51 +143,57 @@ export default function PrivacyPolicyEN() {
           {/* Section 1 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <ShieldCheck className="w-5 h-5 text-blue-600" />
-              <h2>1. Client-Side Runtime & Parsing Data</h2>
+              <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>1. Client-Side Runtime &amp; Parsing Data</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
-              TextArabi operates as a client-side layout processing utility.
-              Content strings, regex matches, and text inputs supplied inside
-              our active dashboards run entirely inside your device sandbox
-              runtime. We do not transmit, log, or persist your text
-              manipulations across any external database infrastructures.
+              TextArabi operates as a client-side layout and linguistic
+              processing utility. Content strings, regular expression matches,
+              diacritic adjustments, and text inputs supplied inside our active
+              tools run entirely inside your local browser sandbox runtime.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              We do not transmit, log, or persist your text manipulations across
+              any external servers or database infrastructures.
             </p>
           </section>
 
           {/* Section 2 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <Cookie className="w-5 h-5 text-blue-600" />
+              <Cookie className="w-5 h-5 text-blue-600 shrink-0" />
               <h2>2. Log Files and Analytical Cookies</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
-              TextArabi follows a standard procedure of using log files. These
-              files log visitors when they visit websites. All hosting companies
-              do this as part of hosting services analytics. The information
-              collected by log files includes internet protocol (IP) addresses,
-              browser type, Internet Service Provider (ISP), date and time
-              stamp, referring/exit pages, and possibly the number of clicks.
-              These are not linked to any information that is personally
-              identifiable. The purpose of the information is for analyzing
-              trends, administering the site, tracking users&apos; movement on
-              the website, and gathering demographic information.
+              TextArabi follows standard industry procedures for server log
+              files and aggregated web analytics. The information collected
+              includes internet protocol (IP) addresses, browser type, Internet
+              Service Provider (ISP), date and time stamps, referring and exit
+              pages, and interaction metrics.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              This data is not linked to personally identifiable information. We
+              use it strictly to analyze traffic trends, maintain Core Web
+              Vitals performance, administer the platform, and understand
+              aggregated audience demographics.
             </p>
           </section>
 
           {/* Section 3 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <Eye className="w-5 h-5 text-blue-600" />
-              <h2>3. Google DoubleClick DART Cookie</h2>
+              <Eye className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>3. Google DoubleClick DART Cookie &amp; AdSense</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
-              Google is one of the third-party vendors on our site. It also uses
-              cookies, known as DART cookies, to serve ads to our site visitors
-              based upon their visit to textarabi.com and other sites on the
-              internet. However, visitors may choose to decline the use of DART
-              cookies by visiting the Google ad and content network Privacy
-              Policy at the following URL:{" "}
+              Google is one of the third-party advertising vendors on our site.
+              It uses cookies, known as DART cookies, to serve ads to site
+              visitors based upon their visit to textarabi.com and other
+              websites on the internet.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              Visitors may decline the use of DART cookies by visiting the
+              Google Ad and Content Network Privacy Policy at:{" "}
               <Link
                 href="https://policies.google.com/technologies/ads"
                 target="_blank"
@@ -186,50 +202,103 @@ export default function PrivacyPolicyEN() {
               >
                 https://policies.google.com/technologies/ads
               </Link>
+              .
             </p>
           </section>
 
           {/* Section 4 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <Scale className="w-5 h-5 text-blue-600" />
-              <h2>4. Third-Party Privacy Policies & Ad Networks</h2>
+              <Megaphone className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>4. Mediavine, Journey &amp; Grow Programmatic Advertising</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
-              TextArabi&apos;s Privacy Policy does not apply to other
-              advertisers or websites. Thus, we are advising you to consult the
-              respective Privacy Policies of these third-party ad servers for
-              more detailed information. It may include their practices and
-              instructions about how to opt-out of certain options.
+              TextArabi partners with Mediavine (including Journey by Mediavine
+              and Grow) to manage third-party interest-based advertising and
+              audience engagement tools. Mediavine and its advertising partners
+              may use first- and third-party cookies, web beacons, and local
+              storage identifiers to collect non-personally identifiable
+              information—such as IP address, device type, operating system, and
+              browsing activity—to deliver relevant advertisements.
             </p>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
-              You can choose to disable cookies through your individual browser
-              options. To know more detailed information about cookie management
-              with specific web browsers, it can be found at the browsers&apos;
-              respective websites.
+              Where required by law (including the EEA, UK, and applicable US
+              states), consent is managed through our Consent Management
+              Platform (CMP). You can learn more about Mediavine&apos;s data
+              collection practices and opt-out choices at{" "}
+              <Link
+                href="https://www.mediavine.com/privacy-policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:underline break-all"
+              >
+                https://www.mediavine.com/privacy-policy/
+              </Link>
+              .
             </p>
           </section>
 
           {/* Section 5 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
-              <span className="w-5 h-5 text-blue-600 flex items-center justify-center font-bold text-sm">
-                5.
-              </span>
-              <h2>CCPA & GDPR Data Protection Rights</h2>
+              <Scale className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>5. Third-Party Privacy Policies &amp; Cookie Controls</h2>
             </div>
             <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
-              We want to make sure you are fully aware of all of your data
-              protection rights. Every user is entitled to the following: the
-              right to access, the right to rectification, the right to erasure,
-              the right to restrict processing, the right to object to
-              processing, and the right to data portability. If you make a
-              request, we have one month to respond to you. If you would like to
-              exercise any of these rights, please contact us via our official
-              channels.
+              TextArabi&apos;s Privacy Policy does not apply to external
+              advertisers or third-party websites. We advise you to consult the
+              respective Privacy Policies of third-party ad servers for detailed
+              information on their practices and opt-out instructions.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              You can also disable or clear cookies at any time through your
+              individual web browser settings.
             </p>
           </section>
-        </div>
+
+          {/* Section 6 */}
+          <section className="space-y-3">
+            <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
+              <UserCheck className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>6. CCPA &amp; GDPR Data Protection Rights</h2>
+            </div>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              We ensure you are fully aware of your data protection rights under
+              GDPR and CCPA/CPRA. Every user is entitled to request access to,
+              rectification of, or erasure of personal data, as well as the
+              right to restrict or object to processing and the right to data
+              portability.
+            </p>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              We respond to all verified privacy requests within 30 days.
+            </p>
+          </section>
+
+          {/* Section 7 */}
+          <section className="space-y-3 border-t border-slate-100 pt-6">
+            <div className="flex items-center gap-2 text-slate-900 font-bold text-lg">
+              <Mail className="w-5 h-5 text-blue-600 shrink-0" />
+              <h2>7. Contact Information</h2>
+            </div>
+            <p className="text-sm md:text-base text-slate-600 leading-relaxed pl-7">
+              If you have questions about this Privacy Policy or wish to
+              exercise your data protection rights, please reach out through our{" "}
+              <Link href="/about" className="text-blue-600 hover:underline">
+                About &amp; Publisher Information page
+              </Link>{" "}
+              or via our corporate portal at{" "}
+              <Link
+                href="https://freelancewebdesignusa.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 hover:underline"
+              >
+                freelancewebdesignusa.com
+              </Link>
+              .
+            </p>
+          </section>
+        </article>
       </main>
     </div>
   );

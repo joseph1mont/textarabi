@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "من نحن | المهندس جوزيف توماس",
   description:
-    "تعرف على المهندس جوزيف توماس، خبير هندسة البرمجيات والسيو. محاضر سابق في جامعة حلب ومطور منصات لغوية.",
+    "تعرف على المهندس جوزيف توماس، خبير هندسة البرمجيات والسيو. محاضر سابق في جامعة حلب ومطور منصات لغوية متقدمة.",
   alternates: {
     canonical: "https://textarabi.com/ar/about",
   },
@@ -65,7 +65,7 @@ export default function AboutAR() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12 font-tajawal" dir="rtl">
+    <article className="max-w-4xl mx-auto px-4 py-12 font-tajawal" dir="rtl">
       {/* Schema.org Structured Data */}
       {jsonLd.map((schema, index) => (
         <script
@@ -75,58 +75,102 @@ export default function AboutAR() {
         />
       ))}
 
-      <div className="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
-        <h1 className="text-3xl font-black mb-6">المهندس جوزيف توماس</h1>
-        <p className="text-lg text-slate-700 mb-6">
+      <div className="bg-white border border-slate-200 rounded-2xl p-8 md:p-12 shadow-sm">
+        <h1 className="text-3xl md:text-4xl font-black mb-6 text-slate-900 tracking-tight">
+          المهندس جوزيف توماس
+        </h1>
+
+        <p className="text-lg text-slate-700 mb-4 leading-relaxed">
           أنا المهندس جوزيف توماس، مهندس حاسب تخرجت من جامعة حلب، حيث تشرفت
           أيضاً بالعمل كمحاضر لمادة تكنولوجيا المعلومات في الجامعة نفسها. أعمل
-          في مجال تطوير الويب وتحسين محركات البحث (SEO) منذ عام ١٩٩٩، وأجمع في
-          عملي بين الخبرة الأكاديمية والخبرة العملية الطويلة.
+          في مجال تطوير الويب، هندسة البرمجيات، وتحسين محركات البحث (SEO) منذ
+          عام ١٩٩٩، مما يمنحني خبرة تمتد لأكثر من ربع قرن في بناء وتطوير المنصات
+          الرقمية.
         </p>
 
-        <h2 className="text-2xl font-bold mb-4">الخلفية المهنية والأكاديمية</h2>
-        <ul className="list-disc pr-6 space-y-2 mb-6 text-slate-700">
+        <p className="text-lg text-slate-700 mb-6 leading-relaxed">
+          تجلت خبرتي الأكاديمية والمهنية عبر الدمج بين الأسس البرمجية الصلبة
+          والتطبيق العملي المتقدم. بفضل دراستي الإضافية في جامعة كونكورديا
+          (Concordia University) في مونتريال، أمتلك منظوراً دولياً شاملاً في
+          هندسة وتصميم الأنظمة متعددة اللغات وتجربة المستخدم.
+        </p>
+
+        <h2 className="text-2xl font-bold mb-4 text-slate-900 mt-8">
+          الخلفية المهنية والأكاديمية
+        </h2>
+
+        <p className="text-slate-700 mb-4 leading-relaxed">
+          تم تصميم منصة TextArabi لمعالجة التحديات المعقدة في تكنولوجيا النصوص
+          العربية، وهندسة الويب، ومعالجة المحارف. ترتكز خبرتي ومجالات تخصصي على
+          النقاط التالية:
+        </p>
+
+        <ul className="list-disc pr-6 space-y-3 mb-6 text-slate-700 leading-relaxed">
           <li>
             <strong>الخبرة الأكاديمية:</strong> محاضر سابق لعلوم الحاسب في جامعة
-            حلب وخريج كليتها.
+            حلب وخريج كليتها بدرجة بكالوريوس في هندسة علوم الحاسب.
           </li>
           <li>
-            <strong>هندسة البرمجيات:</strong> خبرة عميقة في حزم Adobe وتطوير
-            الويب المتكامل.
+            <strong>هندسة البرمجيات وتطوير الويب:</strong> خبرة عميقة في تطوير
+            التطبيقات المتكاملة، Next.js، التقنيات الحديثة، وإدارة قواعد
+            البيانات.
           </li>
           <li>
-            <strong>التخصص اللغوي:</strong> خبير في قواعد اللغة العربية،
-            التشكيل، وعمليات معالجة النصوص البرمجية.
+            <strong>التخصص اللغوي العربي:</strong> خبير في قواعد اللغة العربية،
+            التشكيل (Tashkeel)، معالجة الرموز البرمجية، وتحسين عرض الخطوط
+            وتنسيقات النصوص من اليمين إلى اليسار (RTL Typography).
           </li>
           <li>
-            <strong>تعدد اللغات:</strong> بفضل دراستي في جامعة كونكورديا
-            (Concordia University) في مونتريال، أمتلك خبرة تقنية دولية في اللغة
-            الفرنسية والإنجليزية، مما مكنني من بناء منصات لغوية مزدوجة متقدمة.
+            <strong>تحسين الأداء والسيو (SEO):</strong> تحسين مؤشرات الأداء
+            الأساسية للويب (Core Web Vitals)، تنفيذ ترميز البيانات المهيكلة
+            (Schema Markup)، وإجراء عمليات التدقيق التقني الشاملة.
           </li>
         </ul>
 
-        <div className="bg-blue-50 p-6 rounded-xl border border-blue-100">
-          <h3 className="font-bold text-blue-900 mb-2">رؤيتي المهنية</h3>
-          <p className="text-slate-700">
-            أكرس خبرتي الممتدة لأكثر من ربع قرن، والتي صقلتها من خلال التدريس
-            الجامعي والعمل الميداني، في تقديم أدوات دقيقة لمعالجة النصوص. هدفي
-            هو تقديم حلول هندسية تخدم المستخدم العربي وتسهل تعامله مع تقنيات
-            الويب الحديثة.
+        <h2 className="text-2xl font-bold mb-4 text-slate-900 mt-8">
+          معايير الجودة والتحقق والموثوقية
+        </h2>
+
+        <p className="text-slate-700 mb-4 leading-relaxed">
+          تخضع كافة الأدوات، المحولات، والمقالات التقنية المنشورة على موقع
+          TextArabi لاختبارات صارمة تضمن الدقة المتناهية وملاءمتها لاحتياجات
+          المطورين وصنّاع المحتوى العرب. نحن نلتزم بأعلى معايير الشفافية والأمان
+          التقني لتقديم محتوى موثوق وعالي القيمة.
+        </p>
+
+        <p className="text-slate-700 mb-6 leading-relaxed">
+          نحن نرحب دائماً بملاحظات ومقترحات المطورين والمستخدمين لتحسين وتطوير
+          أدواتنا البرمجية لتلبية أحدث معايير الويب العالمية.
+        </p>
+
+        <div className="bg-blue-50 p-6 rounded-xl border border-blue-100 my-8">
+          <h3 className="font-bold text-blue-900 mb-2 text-lg">
+            رؤيتي المهنية
+          </h3>
+          <p className="text-slate-700 leading-relaxed">
+            أكرس خبرتي الممتدة لأكثر من ربع قرن في تقديم أدوات دقيقة وعالية
+            الأداء لمعالجة النصوص. هدفي الرئيسي هو هندسة حلول رقمية متطورة تخدم
+            المستخدم والمطور العربي، وتسهل تفاعله مع تقنيات الويب الحديثة بكفاءة
+            وثبات.
           </p>
         </div>
 
-        <div className="mt-8 pt-6 border-t">
-          <p>للمزيد من المعلومات أو التعاون، يسعدني تواصلكم:</p>
+        <div className="mt-8 pt-6 border-t border-slate-200">
+          <p className="text-slate-700 mb-2">
+            للمزيد من المعلومات حول خدمات الاستشارات البرمجية وتصميم الويب
+            المتقدمة:
+          </p>
           <Link
             href="https://freelancewebdesignusa.com/"
-            className="text-blue-600 font-bold hover:underline"
+            className="text-blue-600 font-bold hover:underline inline-flex items-center gap-1"
             target="_blank"
             rel="noopener noreferrer"
           >
-            https://freelancewebdesignusa.com/
+            Freelance Web Design USA LLC
+            <span aria-hidden="true">&larr;</span>
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

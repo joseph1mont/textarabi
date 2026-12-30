@@ -40,6 +40,10 @@ import reactNativeFlutterTailwindRtlArabicFixAr from "./articles/ar/react-native
 import pythonArabicTextShapingReportlabMatplotlibAr from "./articles/ar/python-arabic-text-shaping-reportlab-matplotlib.json";
 import typingSpeedTestWpmGuideAr from "./articles/ar/typing-speed-test-wpm-guide.json";
 import arabicKeshidaGeneratorFileUploadGuideAr from "./articles/ar/arabic-keshida-generator-file-upload-guide.json";
+import markdownGeneratorFileUploadDownloadCopyPasteGuideAr from "./articles/ar/markdown-generator-file-upload-download-copy-paste-guide.json";
+import convertPlainRichTextToMarkdownOnlineAr from "./articles/ar/convert-plain-rich-text-to-markdown-online.json";
+import equalizeArabicTextLinesKeshidaTatweelIllustratorPhotoshopAr from "./articles/ar/equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop.json";
+import unminifyWebpageViewSourceHtmlNextjsWordpressAr from "./articles/ar/unminify-webpage-view-source-html-nextjs-wordpress.json";
 
 // English Imports
 import fixPhotoshopArabicTextEn from "./articles/en/fix-photoshop-arabic-text.json";
@@ -80,6 +84,10 @@ import reactNativeFlutterTailwindRtlArabicFixEn from "./articles/en/react-native
 import pythonArabicTextShapingReportlabMatplotlibEn from "./articles/en/python-arabic-text-shaping-reportlab-matplotlib.json";
 import typingSpeedTestWpmGuideEn from "./articles/en/typing-speed-test-wpm-guide.json";
 import arabicKeshidaGeneratorFileUploadGuideEn from "./articles/en/arabic-keshida-generator-file-upload-guide.json";
+import markdownGeneratorFileUploadDownloadCopyPasteGuideEn from "./articles/en/markdown-generator-file-upload-download-copy-paste-guide.json";
+import convertPlainRichTextToMarkdownOnlineEn from "./articles/en/convert-plain-rich-text-to-markdown-online.json";
+import equalizeArabicTextLinesKeshidaTatweelIllustratorPhotoshopEn from "./articles/en/equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop.json";
+import unminifyWebpageViewSourceHtmlNextjsWordpressEn from "./articles/en/unminify-webpage-view-source-html-nextjs-wordpress.json";
 
 const rawArticles: Article[] = [
   // Arabic Articles
@@ -121,6 +129,10 @@ const rawArticles: Article[] = [
   pythonArabicTextShapingReportlabMatplotlibAr,
   typingSpeedTestWpmGuideAr,
   arabicKeshidaGeneratorFileUploadGuideAr,
+  markdownGeneratorFileUploadDownloadCopyPasteGuideAr,
+  convertPlainRichTextToMarkdownOnlineAr,
+  equalizeArabicTextLinesKeshidaTatweelIllustratorPhotoshopAr,
+  unminifyWebpageViewSourceHtmlNextjsWordpressAr,
 
   // English Articles
   fixPhotoshopArabicTextEn,
@@ -161,6 +173,10 @@ const rawArticles: Article[] = [
   pythonArabicTextShapingReportlabMatplotlibEn,
   typingSpeedTestWpmGuideEn,
   arabicKeshidaGeneratorFileUploadGuideEn,
+  markdownGeneratorFileUploadDownloadCopyPasteGuideEn,
+  convertPlainRichTextToMarkdownOnlineEn,
+  equalizeArabicTextLinesKeshidaTatweelIllustratorPhotoshopEn,
+  unminifyWebpageViewSourceHtmlNextjsWordpressEn,
 ];
 
 // Sort from newer (descending date) to older

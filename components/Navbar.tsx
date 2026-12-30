@@ -20,17 +20,28 @@ import {
   Spline,
   FileText,
   FileCode2,
+  Volume2,
+  Braces,
 } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname() || "/";
   const [isOpen, setIsOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdown when clicking outside on desktop
+  // Reset mobile drawer and tools dropdown when the route changes (no effect needed)
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsOpen(false);
+    setToolsOpen(false);
+  }
+
+  // Close dropdown when clicking outside on desktop only
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
+      if (window.innerWidth < 768) return; // Don't unmount mobile submenu on mousedown
       if (
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target as Node)
@@ -52,11 +63,11 @@ export default function Navbar() {
       const baselineSegment = pathname
         .replace(/^\/ar/, "")
         .replace(/^\/|\/$/g, "");
-      return baselineSegment === "" ? "/" : `/${baselineSegment}`;
+      return baselineSegment === "" ? "/" : `/${baselineSegment}/`;
     } else {
-      if (pathname === "/" || pathname === "/en") return "/ar";
+      if (pathname === "/" || pathname === "/en") return "/ar/";
       const normalizedSegment = pathname.replace(/^\/|\/$/g, "");
-      return `/ar/${normalizedSegment}`;
+      return `/ar/${normalizedSegment}/`;
     }
   };
 
@@ -68,50 +79,62 @@ export default function Navbar() {
     about: isArabic ? "من نحن" : "About",
     contact: isArabic ? "اتصل بنا" : "Contact",
 
-    homeLink: isArabic ? "/ar" : "/",
-    blogLink: isArabic ? "/ar/blog" : "/blog",
-    aboutLink: isArabic ? "/ar/about" : "/about",
-    contactLink: isArabic ? "/ar/contact" : "/contact",
+    homeLink: isArabic ? "/ar/" : "/",
+    blogLink: isArabic ? "/ar/blog/" : "/blog/",
+    aboutLink: isArabic ? "/ar/about/" : "/about/",
+    contactLink: isArabic ? "/ar/contact/" : "/contact/",
 
     // Tool Sublinks definitions
     toolLinks: [
       {
+        name: isArabic ? "فك ضغط وتنسيق الكود" : "Code Unminifier",
+        href: isArabic
+          ? "/ar/tools/code-unminifier/"
+          : "/tools/code-unminifier/",
+        icon: Braces,
+      },
+      {
         name: isArabic ? "اختبار سرعة الطباعة" : "Typing Speed Test",
-        href: isArabic ? "/ar/tools/typing-test" : "/tools/typing-test",
+        href: isArabic ? "/ar/tools/typing-test/" : "/tools/typing-test/",
         icon: Keyboard,
       },
       {
         name: isArabic ? "منقي ومعالج النصوص" : "Text Normalizer",
         href: isArabic
-          ? "/ar/tools/arabic-text-normalizer"
-          : "/tools/arabic-text-normalizer",
+          ? "/ar/tools/arabic-text-normalizer/"
+          : "/tools/arabic-text-normalizer/",
         icon: FileText,
       },
       {
         name: isArabic ? "تحويل المنسق إلى ماركدون" : "Rich Text to Markdown",
         href: isArabic
-          ? "/ar/tools/rich-text-to-markdown"
-          : "/tools/rich-text-to-markdown",
+          ? "/ar/tools/rich-text-to-markdown/"
+          : "/tools/rich-text-to-markdown/",
         icon: FileCode2,
       },
       {
         name: isArabic ? "مسح ضوئي OCR" : "OCR Scanner",
-        href: isArabic ? "/ar/tools/ocr-scanner" : "/tools/ocr-scanner",
+        href: isArabic ? "/ar/tools/ocr-scanner/" : "/tools/ocr-scanner/",
         icon: Camera,
       },
       {
         name: isArabic ? "مولد الكشيدة والتطويل" : "Keshida Generator",
         href: isArabic
-          ? "/ar/tools/arabic-keshida-generator"
-          : "/tools/arabic-keshida-generator",
+          ? "/ar/tools/arabic-keshida-generator/"
+          : "/tools/arabic-keshida-generator/",
         icon: Maximize2,
       },
       {
         name: isArabic ? "محول النص إلى متجه SVG" : "Text to SVG Vector",
         href: isArabic
-          ? "/ar/tools/arabic-text-to-vector"
-          : "/tools/arabic-text-to-vector",
+          ? "/ar/tools/arabic-text-to-vector/"
+          : "/tools/arabic-text-to-vector/",
         icon: Spline,
+      },
+      {
+        name: isArabic ? "تحويل النص إلى كلام" : "Text to Speech",
+        href: isArabic ? "/ar/tools/text-to-speech/" : "/tools/text-to-speech/",
+        icon: Volume2,
       },
     ],
 
@@ -259,6 +282,7 @@ export default function Navbar() {
           </Link>
 
           <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="p-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:text-slate-900 focus:outline-none shadow-2xs"
             aria-label={content.ariaLabel}
@@ -283,6 +307,7 @@ export default function Navbar() {
           {/* Mobile Tools Accordion */}
           <div className="flex flex-col">
             <button
+              type="button"
               onClick={() => setToolsOpen(!toolsOpen)}
               className="flex items-center justify-between py-2.5 px-3 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all w-full text-start"
             >

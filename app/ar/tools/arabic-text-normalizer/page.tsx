@@ -74,7 +74,7 @@ export default function ArabicTextNormalizerArPage() {
         <h1 className="text-3xl lg:text-4xl font-extrabold text-slate-900 font-cairo mb-3">
           منقي ومعالج النصوص العربية الاحترافي ومنظومة المطورين
         </h1>
-        <p className="text-slate-600 font-tajawal text-base max-w-3xl">
+        <p className="text-slate-600 font-tajawal text-base max-w-3xl leading-relaxed">
           أصلح النصوص المقلوبة، أزل التشكيل والحركات، احسب الأحرف لوسوم الميتا،
           نسّق ملفات JSON ثنائية الاتجاه، واستخرج النصوص من الصور (OCR) عبر بيئة
           عمل واحدة وآمنة داخل متصفحك.
@@ -130,27 +130,28 @@ export default function ArabicTextNormalizerArPage() {
             تعقيداً هندسيًا كبيراً. فبخلاف اللغات اللاتينية، تتطلب اللغات ذات
             الكتابة من اليمين إلى اليسار (RTL) معالجة متقدمة لاتجاهات النص
             ثنائية الاتجاه (BiDi)، والتحكم في المؤشرات، وإعادة تشكيل الرموز
-            ديناميكياً. وعندما تتفاعل تطبيقات الصفحة الواحدة المصممة بإطارات عمل
-            حديثة مثل <strong>Next.js</strong> أو <strong>React</strong> مع
-            قواعد بيانات قديمة، أو محركات بحث، أو برامج تصميم خارجية، قد تحدث
-            اختلالات في تسلسل السلاسل النصية.
+            ديناميكياً.
           </p>
           <p>
-            تدمج منظومة <strong>TextArabi</strong> الأدوات والوظائف التقنية ضمن
-            واجهة وحدوية فائقة الأداء للقضاء على تجزئة الفهارس، وأخطاء العرض
-            البصري، وتلف ترميز البيانات.
+            وعندما تتفاعل تطبيقات الصفحة الواحدة المصممة بإطارات عمل حديثة مثل{" "}
+            <strong>Next.js</strong> أو <strong>React</strong> مع قواعد بيانات
+            قديمة، أو محركات بحث، أو برامج تصميم خارجية، قد تحدث اختلالات في
+            تسلسل السلاسل النصية. تدمج منظومة <strong>TextArabi</strong> الأدوات
+            والوظائف التقنية ضمن واجهة وحدوية فائقة الأداء للقضاء على تجزئة
+            الفهارس، وأخطاء العرض البصري، وتلف ترميز البيانات.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             1. إعادة تشكيل الحروف وإصلاح الاتجاهات المعكوسة (BiDi)
-          </h3>
+          </h2>
           <p>
             عند نسخ النصوص العربية إلى برامج المونتاج أو محركات الرسم النقطي غير
             المهيأة، تظهر الحروف بشكل معكوس ومفصول (مثل &quot;ا ل س ل ا م&quot;
             بدلاً من &quot;السلام&quot;). يحسب محرك التشكيل الأشكال السياقية
-            للحروف (في بداية الكلمة، وسطها، نهايتها، أو المنفصلة) ويقوم بتعديل
-            ترتيب الرموز لتستقر وتظهر بسلاسة في كافة البرامج المحررة. لمزيد من
-            التفاصيل حول برامج التصميم، مراجعة دليلنا حول{" "}
+            للحروف ويقوم بترتيب الرموز لتظهر بسلاسة في كافة برامج التحرير.
+          </p>
+          <p>
+            لمزيد من التفاصيل حول برامج التصميم، مراجعة دليلنا حول{" "}
             <Link
               href="/ar/blog/fix-premiere-illustrator-arabic"
               className="text-blue-600 font-semibold underline hover:text-blue-800"
@@ -160,13 +161,15 @@ export default function ArabicTextNormalizerArPage() {
             .
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             2. إزالة التشكيل وتوحيد فهارس البحث
-          </h3>
+          </h2>
           <p>
             تسبب علامات التشكيل (الفتحة، الضمة، الكسرة، التنوين، والشدة) فشلاً
             حاداً في استعلامات قواعد البيانات المطابقة تماماً (Exact Match)،
             نظراً لأن المستخدمين يكتبون كلمات البحث خالية تماماً من التشكيل.
+          </p>
+          <p>
             يقوم فلتر التنقية بحذف رموز التشكيل ضمن نطاق Unicode (U+064B إلى
             U+0652) مع الإبقاء على الحروف الأصلية، مما يرفع دقة نتائج البحث.
             يمكنك الاطلاع على{" "}
@@ -186,24 +189,24 @@ export default function ArabicTextNormalizerArPage() {
             .
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             3. عداد الأحرف ودقة وسوم الميتا (Meta Tags Audit)
-          </h3>
+          </h2>
           <p>
-            تستهلك الحروف العربية مساحة عرض بصري (بالبكسل) أكبر داخل مستطيلات
-            نتائج بحث جوجل مقارنة بالحروف اللاتينية. تتبع أداتنا عدد الحروف
-            الفعلي، الكلمات، وحجم البايتات المستهلكة لضمان عدم قطع الملاحظات
-            الوصفية والعناوين في صفحات النتائج. وعند نقل المسودات والمقالات بعد
-            مراجعتها من مستندات جوجل أو وورد لنشرها في المدونات أو منصات التدوين
-            الثابتة، يمكنك استخدام{" "}
+            تستهلك الحروف العربية مساحة عرض بصري أكبر داخل مستطيلات نتائج بحث
+            جوجل مقارنة بالحروف اللاتينية. تتبع أداتنا عدد الحروف الفعلي،
+            الكلمات، وحجم البايتات المستهلكة لضمان عدم قطع الملاحظات الوصفية
+            والعناوين.
+          </p>
+          <p>
+            وعند نقل المسودات بعد مراجعتها لنشرها في المدونات، يمكنك استخدام{" "}
             <Link
               href="/ar/tools/rich-text-to-markdown/"
               className="text-blue-600 font-semibold underline hover:text-blue-800"
             >
               أداة تحويل النص المنسق وHTML إلى ماركدون
             </Link>{" "}
-            لتوليد صيغة نظيفة وخالية من الشوائب البرمجية. لمزيد من الشرح
-            المعماري، راجع{" "}
+            لتوليد صيغة نظيفة وخالية من الشوائب البرمجية. راجع أيضاً{" "}
             <Link
               href="/ar/blog/seo-developer-guide-character-counter-tashkeel-removal"
               className="text-blue-600 font-semibold underline hover:text-blue-800"
@@ -213,28 +216,62 @@ export default function ArabicTextNormalizerArPage() {
             .
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             4. تنسيق حمولات JSON ودعم ترميز UTF-8
-          </h3>
+          </h2>
           <p>
             تحول محللات JSON القياسية النصوص العربية إلى رموز يونيكود سداسية
             عشرية (مثل <code>\u0627\u0644</code>). يقوم المنسق بتجميل وتدقيق
             ملفات JSON مع الحفاظ الكامل على السلاسل العربية الواضحة وتوافق
-            مخططات Schema.org، مما يمنع أخطاء التحليل في أدوات Google Search
-            Console.
+            مخططات Schema.org.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             5. استخراج النصوص الضوئي (OCR) محلياً وبأمان تام
-          </h3>
+          </h2>
           <p>
             استخرج النصوص العربية والإنجليزية من التصميمات، المستندات الممسوحة
             ضوئياً، ولقطات الشاشة فورياً. يتم تنفيذ المحرك الضوئي بالكامل داخل
-            المتصفح، مما يعني أن مستنداتك وصورك الحساسة لا تترك جهازك مطلقاً ولا
-            ترفع لأي سيرفرات خارجية.
+            المتصفح عبر تقنيات WebAssembly، مما يعني أن مستنداتك لا تترك جهازك
+            مطلقاً.
+          </p>
+          <p>
+            وبعد تنظيف النص المستخرج أو مراجعة صياغته، يمكنك الاستماع إلى نطقه
+            مباشرة في المتصفح عبر{" "}
+            <Link
+              href="/ar/tools/text-to-speech/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              أداة تحويل النص إلى كلام
+            </Link>{" "}
+            للتأكد من وضوح الكلمات العربية أو الإنجليزية أو الفرنسية.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <div className="mt-8 pt-6 border-t border-slate-200">
+            <p className="text-sm text-slate-600">
+              هذه الأداة مدعومة ومطورة ضمن منظومة <strong>TextArabi</strong>{" "}
+              بواسطة{" "}
+              <Link
+                href="/ar/about"
+                className="text-blue-600 font-semibold underline hover:text-blue-800"
+              >
+                المهندس جوزيف توماس
+              </Link>{" "}
+              عبر شركة الاستشارات التقنية{" "}
+              <a
+                href="https://freelancewebdesignusa.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 font-semibold underline hover:text-blue-800 font-sans"
+                dir="ltr"
+              >
+                Freelance Web Design USA LLC
+              </a>
+              .
+            </p>
+          </div>
+
+          <h3 className="text-xl font-bold text-slate-900 mt-10 mb-4">
             الأسئلة الشائعة (FAQ) حول الاختناقات التقنية
           </h3>
           <div className="space-y-4 my-6">

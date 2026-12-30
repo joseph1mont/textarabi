@@ -211,6 +211,18 @@ export default function ArabicMarkdownConverterPage() {
               </Link>{" "}
               لضبط المظهر البصري للعناوين.
             </li>
+            <li>
+              <strong>تحويل النصوص العادية والجداول إلى Markdown:</strong> إذا
+              كنت تبدأ من مسودات نصية غير منسقة أو بيانات مجدولة أو نصوص ثنائية
+              اللغة، راجع{" "}
+              <Link
+                href="/ar/blog/convert-plain-rich-text-to-markdown-online/"
+                className="text-blue-650 font-semibold underline hover:text-blue-800"
+              >
+                دليل تحويل النصوص العادية والمنسقة إلى Markdown
+              </Link>{" "}
+              للاطلاع على خطوات الجداول وضبط اتجاه RTL.
+            </li>
           </ul>
 
           <h3 className="text-xl font-bold text-slate-900 pt-4 font-cairo">
@@ -304,7 +316,19 @@ export default function ArabicMarkdownConverterPage() {
             </div>
           </div>
 
-          <p className="pt-4 text-sm text-slate-500">
+          <p className="pt-4 text-sm text-slate-600">
+            تبحث عن خطوات عملية لتحويل النصوص العادية والجداول مع الحفاظ على
+            تنسيق RTL؟ اقرأ{" "}
+            <Link
+              href="/ar/blog/convert-plain-rich-text-to-markdown-online/"
+              className="text-blue-650 font-semibold underline hover:text-blue-800"
+            >
+              الدليل الشامل لتحويل النصوص العادية والمنسقة إلى Markdown
+            </Link>
+            .
+          </p>
+
+          <p className="pt-2 text-sm text-slate-500">
             للمزيد من التفاصيل حول المواصفات القياسية، يمكنك مراجعة{" "}
             <a
               href="https://spec.commonmark.org/"

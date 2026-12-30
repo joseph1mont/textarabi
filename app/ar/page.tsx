@@ -9,6 +9,7 @@ import {
   Cpu,
   Database,
   FileText,
+  Building2,
 } from "lucide-react";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import { WhyTextArabi } from "@/components/WhyTextArabi";
@@ -112,16 +113,20 @@ export default function ArabicHomePage() {
                 الحركات
               </Link>
               )، ومتغيرات الهمزات والألفات، وقواعد الاتجاه من اليمين لليسار
-              (RTL) والتي تتسبب غالباً في أخطاء مطابقة الكلمات وفشل قواعد
-              البيانات في أرشفة الكلمات بدقة.
+              (RTL).
             </p>
             <p>
-              عند تخزين النصوص المشكولة المشتملة على علامات الفتحة والضمة والشدة
-              مباشرة في فهارس البحث دون تنقية مسبقة، ترتفع معدلات فقدان نتائج
-              البحث (Query Miss Rate) بشكل ملحوظ. يبحث المستخدمون عادةً بدون
-              تشكيل، مما يؤدي إلى عدم تطابق النتائج وتراجع تقييمات جودة تجربة
-              المستخدم لدى خوارزميات محركات البحث. توفر منصة تيكست عربي للمطورين
-              والمصممين أدوات برمجة متطورة، وتعبيرات نمطية (Regex)،{" "}
+              تتسبب هذه الخصائص غالباً في أخطاء مطابقة الكلمات وفشل قواعد
+              البيانات في أرشفة الكلمات بدقة. وعند تخزين النصوص المشكولة
+              المشتملة على علامات الفتحة والضمة والشدة مباشرة في فهارس البحث دون
+              تنقية مسبقة، ترتفع معدلات فقدان نتائج البحث (Query Miss Rate) بشكل
+              ملحوظ.
+            </p>
+            <p>
+              يبحث المستخدمون عادةً بدون تشكيل، مما يؤدي إلى عدم تطابق النتائج
+              وتراجع تقييمات جودة تجربة المستخدم لدى خوارزميات محركات البحث.
+              توفر منصة تيكست عربي للمطورين والمصممين أدوات برمجة متطورة،
+              وتعبيرات نمطية (Regex)،{" "}
               <Link
                 href="/ar/blog/clean-arabic-database-sql"
                 className="text-blue-600 hover:underline font-medium"
@@ -215,6 +220,40 @@ export default function ArabicHomePage() {
           </Link>
         </div>
       </section>
+
+      {/* Publisher Attribution & Trust Box */}
+      <div className="my-8 bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-tajawal">
+        <div className="flex items-center gap-3">
+          <div className="p-3 bg-blue-50 text-blue-600 rounded-xl shrink-0">
+            <Building2 className="w-6 h-6" />
+          </div>
+          <div>
+            <h3 className="font-bold text-slate-900 text-sm mb-1">
+              معلومات الناشر والاعتماد التقني
+            </h3>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              منصة TextArabi مطورة بواسطة{" "}
+              <Link
+                href="/ar/about"
+                className="text-blue-600 font-semibold underline"
+              >
+                المهندس جوزيف توماس
+              </Link>{" "}
+              عبر شركة الاستشارات البرمجية{" "}
+              <span className="font-sans font-semibold" dir="ltr">
+                Freelance Web Design USA LLC
+              </span>
+              .
+            </p>
+          </div>
+        </div>
+        <Link
+          href="/ar/about"
+          className="shrink-0 text-xs font-bold text-blue-600 hover:text-blue-800 underline"
+        >
+          اقرأ سياسة التحرير ومعايير الجودة &larr;
+        </Link>
+      </div>
 
       {/* Featured Articles Section for Internal Linking */}
       <section className="my-16 font-tajawal">

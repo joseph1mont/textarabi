@@ -24,6 +24,8 @@ import {
   Upload,
   Maximize2,
   Spline,
+  Code2,
+  Download,
 } from "lucide-react";
 import { createWorker } from "tesseract.js";
 
@@ -83,6 +85,103 @@ function formatJsonArabic(text: string, isRtl: boolean): string {
     return isRtl
       ? `خطأ في تنسيق بيانات JSON: ${errorMsg}`
       : `Invalid JSON format error: ${errorMsg}`;
+  }
+}
+
+/**
+ * Client-side Code Unminifier for HTML, JSON, CSS & inline view-source markup
+ */
+function unminifyCode(text: string, isRtl: boolean): string {
+  const trimmed = text.trim();
+  if (!trimmed) return "";
+
+  // 1. Try strict JSON formatting first
+  if (
+    (trimmed.startsWith("{") && trimmed.endsWith("}")) ||
+    (trimmed.startsWith("[") && trimmed.endsWith("]"))
+  ) {
+    try {
+      return JSON.stringify(JSON.parse(trimmed), null, 2);
+    } catch {
+      // Fall through to general formatter if not valid JSON
+    }
+  }
+
+  // 2. HTML / XML / view-source indentation
+  if (trimmed.includes("<") && trimmed.includes(">")) {
+    const voidTags = new Set([
+      "area",
+      "base",
+      "br",
+      "col",
+      "embed",
+      "hr",
+      "img",
+      "input",
+      "link",
+      "meta",
+      "param",
+      "source",
+      "track",
+      "wbr",
+    ]);
+
+    const tokens = trimmed
+      .replace(/>\s+</g, "><")
+      .replace(/</g, "\n<")
+      .replace(/>/g, ">\n")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+
+    let indent = 0;
+    const formatted: string[] = [];
+
+    for (const token of tokens) {
+      if (token.startsWith("</")) {
+        indent = Math.max(0, indent - 1);
+      }
+
+      formatted.push(`${"  ".repeat(indent)}${token}`);
+
+      const match = token.match(/^<([a-zA-Z0-9-]+)/);
+      if (
+        match &&
+        !token.startsWith("</") &&
+        !token.startsWith("<!") &&
+        !token.endsWith("/>") &&
+        !voidTags.has(match[1].toLowerCase())
+      ) {
+        indent += 1;
+      }
+    }
+
+    return formatted.join("\n");
+  }
+
+  // 3. CSS / JS basic brace & semicolon beautifier
+  try {
+    let indent = 0;
+    const raw = trimmed
+      .replace(/\s*\{\s*/g, " {\n")
+      .replace(/\s*\}\s*/g, "\n}\n")
+      .replace(/;\s*/g, ";\n");
+
+    return raw
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((line) => {
+        if (line.startsWith("}")) indent = Math.max(0, indent - 1);
+        const out = `${"  ".repeat(indent)}${line}`;
+        if (line.endsWith("{")) indent += 1;
+        return out;
+      })
+      .join("\n");
+  } catch {
+    return isRtl
+      ? "تعذر تنسيق الكود المدخل."
+      : "Unable to format the provided code.";
   }
 }
 
@@ -173,14 +272,16 @@ export type TextUtilityMode =
   | "scan"
   | "keshida"
   | "vector"
-  | "typing-test";
+  | "typing-test"
+  | "unminify";
 
 export type TextArabiTool =
   | "arabic-text-normalizer"
   | "ocr-scanner"
   | "arabic-keshida-generator"
   | "arabic-text-to-vector"
-  | "typing-test";
+  | "typing-test"
+  | "code-unminifier";
 
 interface TextUtilityPanelProps {
   initialMode?: TextUtilityMode;
@@ -432,6 +533,19 @@ export default function TextUtilityPanel({
     setScanPreviewImage(null);
   };
 
+  const handleDownloadHtml = () => {
+    if (!outputText) return;
+    const blob = new Blob([outputText], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "unminified-code.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   let outputText = "";
   if (inputText.trim() || activeTab === "keyboard") {
     if (activeTab === "strip") {
@@ -445,6 +559,8 @@ export default function TextUtilityPanel({
       outputText = translatedOutput;
     } else if (activeTab === "json") {
       outputText = formatJsonArabic(inputText, isRtl);
+    } else if (activeTab === "unminify") {
+      outputText = unminifyCode(inputText, isRtl);
     } else if (activeTab === "keshida") {
       outputText = applyKeshida(inputText, keshidaMode);
     } else if (activeTab === "vector") {
@@ -477,6 +593,7 @@ export default function TextUtilityPanel({
     !allowedTool || allowedTool === "arabic-keshida-generator";
   const showVector = !allowedTool || allowedTool === "arabic-text-to-vector";
   const showTypingTest = !allowedTool || allowedTool === "typing-test";
+  const showUnminify = !allowedTool || allowedTool === "code-unminifier";
 
   const activeTabsCount = [
     showTranslate,
@@ -487,6 +604,7 @@ export default function TextUtilityPanel({
     showVector,
     showScan,
     showTypingTest,
+    showUnminify,
   ].filter(Boolean).length;
 
   return (
@@ -503,12 +621,7 @@ export default function TextUtilityPanel({
           }}
           className="w-full mb-4"
         >
-          <TabsList
-            className={`grid grid-cols-2 lg:grid-cols-${Math.min(
-              activeTabsCount,
-              8,
-            )} w-full bg-slate-100 p-1 rounded-xl gap-1 h-auto overflow-hidden`}
-          >
+          <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 w-full bg-slate-100 p-1 rounded-xl gap-1 h-auto overflow-hidden">
             {showTranslate && (
               <TabsTrigger
                 value="translate"
@@ -582,16 +695,27 @@ export default function TextUtilityPanel({
                 <span>{isRtl ? "مسح ضوئي OCR" : "OCR Scanner"}</span>
               </TabsTrigger>
             )}
+
             {showTypingTest && (
               <TabsTrigger
                 value="typing-test"
                 className="relative flex items-center justify-start sm:justify-center gap-1.5 px-3 py-3 text-sm font-semibold font-tajawal rounded-lg transition-all bg-slate-200/60 text-slate-800 hover:bg-slate-200 data-[state=active]:bg-blue-600 data-[state=active]:text-white group"
               >
                 <Keyboard className="w-4 h-4 shrink-0 text-slate-600 group-data-[state=active]:text-white" />
-
                 <span>{isRtl ? "اختبار السرعة" : "Typing Test"}</span>
+                <span className="inline-block text-sm font-black uppercase text-amber-600 group-data-[state=active]:text-amber-300 -translate-y-1.5 ms-1 select-none leading-none">
+                  {isRtl ? "جديد" : "NEW"}
+                </span>
+              </TabsTrigger>
+            )}
 
-                {/* Extra Large, Raised Badge (No Flashing) */}
+            {showUnminify && (
+              <TabsTrigger
+                value="unminify"
+                className="relative flex items-center justify-start sm:justify-center gap-1.5 px-3 py-3 text-sm font-semibold font-tajawal rounded-lg transition-all bg-slate-200/60 text-slate-800 hover:bg-slate-200 data-[state=active]:bg-blue-600 data-[state=active]:text-white group"
+              >
+                <Code2 className="w-4 h-4 shrink-0 text-slate-600 group-data-[state=active]:text-white" />
+                <span>{isRtl ? "فك ضغط الكود" : "Code Unminifier"}</span>
                 <span className="inline-block text-sm font-black uppercase text-amber-600 group-data-[state=active]:text-amber-300 -translate-y-1.5 ms-1 select-none leading-none">
                   {isRtl ? "جديد" : "NEW"}
                 </span>
@@ -620,7 +744,13 @@ export default function TextUtilityPanel({
             <div className="bg-slate-50/80 border-b border-slate-200 px-4 py-3 flex justify-between items-center h-[48px]">
               <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5 font-cairo">
                 <FileText className="w-3.5 h-3.5 text-slate-400" />{" "}
-                {isRtl ? "أدخل النص الأصلي هنا" : "Input Original Text Here"}
+                {activeTab === "unminify"
+                  ? isRtl
+                    ? "الصق كود HTML / JSON / CSS المضغوط"
+                    : "Paste Minified HTML / JSON / CSS"
+                  : isRtl
+                    ? "أدخل النص الأصلي هنا"
+                    : "Input Original Text Here"}
               </span>
 
               {inputText && (
@@ -699,15 +829,25 @@ export default function TextUtilityPanel({
                   if (!e.target.value.trim()) setTranslatedOutput("");
                 }}
                 placeholder={
-                  isRtl
-                    ? "اكتب أو الصق النص هنا..."
-                    : "Type or paste text here..."
+                  activeTab === "unminify"
+                    ? isRtl
+                      ? "الصق كود view-source: المضغوط هنا..."
+                      : "Paste minified view-source: HTML, JSON, or CSS here..."
+                    : isRtl
+                      ? "اكتب أو الصق النص هنا..."
+                      : "Type or paste text here..."
                 }
-                className="notranslate w-full min-h-[320px] flex-grow p-4 outline-none border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent resize-none text-slate-800 text-lg leading-relaxed font-cairo"
+                className={`notranslate w-full min-h-[320px] flex-grow p-4 outline-none border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent resize-none text-slate-800 leading-relaxed ${
+                  activeTab === "unminify" || activeTab === "json"
+                    ? "font-mono text-xs"
+                    : "font-cairo text-lg"
+                }`}
                 dir={
-                  activeTab === "translate" && translationTarget === "ar"
+                  activeTab === "unminify" || activeTab === "json"
                     ? "ltr"
-                    : "rtl"
+                    : activeTab === "translate" && translationTarget === "ar"
+                      ? "ltr"
+                      : "rtl"
                 }
               />
             )}
@@ -715,8 +855,8 @@ export default function TextUtilityPanel({
 
           {/* Right Column Output */}
           <div className="flex flex-col bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden w-full min-w-0">
-            <div className="bg-slate-50/80 border-b border-slate-200 px-4 py-3 flex justify-between items-center h-[48px]">
-              <span className="text-xs font-bold text-slate-700 font-cairo">
+            <div className="bg-slate-50/80 border-b border-slate-200 px-4 py-3 flex justify-between items-center h-[48px] gap-2">
+              <span className="text-xs font-bold text-slate-700 font-cairo truncate">
                 {activeTab === "keyboard"
                   ? isRtl
                     ? "لوحة الحروف والتشكيل الذكية"
@@ -729,40 +869,57 @@ export default function TextUtilityPanel({
                       ? isRtl
                         ? "كود مسار SVG المتجه"
                         : "SVG Vector Path Code"
-                      : activeTab === "scan"
+                      : activeTab === "unminify"
                         ? isRtl
-                          ? "النص المستخرج من الصورة"
-                          : "Extracted OCR Text"
-                        : isRtl
-                          ? "النص المعالج الجاهز"
-                          : "Processed Ready Output"}
+                          ? "الكود المنسق الجاهز"
+                          : "Formatted Output"
+                        : activeTab === "scan"
+                          ? isRtl
+                            ? "النص المستخرج من الصورة"
+                            : "Extracted OCR Text"
+                          : isRtl
+                            ? "النص المعالج الجاهز"
+                            : "Processed Ready Output"}
               </span>
               {outputText && activeTab !== "keyboard" && (
-                <Button
-                  onClick={handleCopy}
-                  size="sm"
-                  variant={copied ? "outline" : "default"}
-                  className={`h-7 px-3 gap-1.5 text-xs font-medium rounded-md transition-all ${
-                    copied
-                      ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                      : "bg-blue-600 text-white hover:bg-blue-700"
-                  }`}
-                >
-                  {copied ? (
-                    <Check className="w-3.5 h-3.5" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {activeTab === "unminify" && (
+                    <Button
+                      onClick={handleDownloadHtml}
+                      size="sm"
+                      variant="outline"
+                      className="h-7 px-2.5 gap-1 text-xs font-medium rounded-md border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>{isRtl ? "تحميل .html" : ".html"}</span>
+                    </Button>
                   )}
-                  <span>
-                    {copied
-                      ? isRtl
-                        ? "تم النسخ!"
-                        : "Copied!"
-                      : isRtl
-                        ? "نسخ النص"
-                        : "Copy Text"}
-                  </span>
-                </Button>
+                  <Button
+                    onClick={handleCopy}
+                    size="sm"
+                    variant={copied ? "outline" : "default"}
+                    className={`h-7 px-3 gap-1.5 text-xs font-medium rounded-md transition-all ${
+                      copied
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                        : "bg-blue-600 text-white hover:bg-blue-700"
+                    }`}
+                  >
+                    {copied ? (
+                      <Check className="w-3.5 h-3.5" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span>
+                      {copied
+                        ? isRtl
+                          ? "تم النسخ!"
+                          : "Copied!"
+                        : isRtl
+                          ? "نسخ النص"
+                          : "Copy Text"}
+                    </span>
+                  </Button>
+                </div>
               )}
             </div>
 
@@ -898,15 +1055,27 @@ export default function TextUtilityPanel({
                   readOnly
                   value={outputText}
                   placeholder={
-                    isRtl
-                      ? "ستظهر النتيجة المعالجة هنا تلقائياً..."
-                      : "Processed output will appear here automatically..."
+                    activeTab === "unminify"
+                      ? isRtl
+                        ? "سيظهر الكود المنسق هنا تلقائياً..."
+                        : "Formatted code output will appear here automatically..."
+                      : isRtl
+                        ? "ستظهر النتيجة المعالجة هنا تلقائياً..."
+                        : "Processed output will appear here automatically..."
                   }
-                  className="notranslate w-full min-h-[320px] flex-grow p-0 outline-none border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent resize-none text-slate-800 text-lg leading-relaxed font-cairo"
+                  className={`notranslate w-full min-h-[320px] flex-grow p-0 outline-none border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent resize-none leading-relaxed ${
+                    activeTab === "unminify" ||
+                    activeTab === "vector" ||
+                    activeTab === "json"
+                      ? "font-mono text-xs text-slate-900"
+                      : "font-cairo text-lg text-slate-800"
+                  }`}
                   dir={
                     activeTab === "translate" && translationTarget === "en"
                       ? "ltr"
-                      : activeTab === "vector"
+                      : activeTab === "vector" ||
+                          activeTab === "unminify" ||
+                          activeTab === "json"
                         ? "ltr"
                         : "rtl"
                   }

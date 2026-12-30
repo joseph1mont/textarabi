@@ -65,7 +65,7 @@ export default function TextToVectorPage() {
         <h1 className="text-3xl lg:text-4xl font-extrabold text-slate-900 font-cairo mb-3">
           Arabic Text to Vector (SVG Path) Converter
         </h1>
-        <p className="text-slate-600 font-tajawal text-base max-w-3xl">
+        <p className="text-slate-600 font-tajawal text-base max-w-3xl leading-relaxed">
           Convert Arabic typography and web fonts into pure SVG vector path
           outlines (`&lt;path&gt;`). Lock in bezier curves permanently for
           Figma, Canva, Adobe Illustrator, and laser cutting.
@@ -116,24 +116,26 @@ export default function TextToVectorPage() {
             foundation for scalable Web UI design, brand identities, physical
             signage, and digital product creation. However, rendering
             Right-to-Left (RTL) Arabic typography inside vector environments
-            frequently introduces frustrating formatting bugs. Missing font
-            files on client devices cause system fallback fonts to render,
-            breaking carefully crafted brand aesthetics.
+            frequently introduces frustrating formatting bugs.
           </p>
           <p>
-            The ultimate solution to these typography rendering issues is{" "}
+            Missing font files on client devices cause system fallback fonts to
+            render, breaking carefully crafted brand aesthetics. The ultimate
+            solution to these typography rendering issues is{" "}
             <strong>Text Outlining (Text-to-Path Conversion)</strong>. By
             translating dynamic text strings into static vector coordinate paths
             (using SVG <code>&lt;path d=&quot;...&quot; /&gt;</code> elements),
             you lock the precise geometry of every Arabic letter curve into
-            mathematical vector shapes. Our{" "}
-            <strong>TextArabi Vector Converter Suite</strong> performs this
+            mathematical vector shapes.
+          </p>
+          <p>
+            Our <strong>TextArabi Vector Converter Suite</strong> performs this
             outline extraction directly inside your web browser.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             1. How Client-Side Font Outline Extraction Operates
-          </h3>
+          </h2>
           <p>
             When a standard browser renders a web font, it uses font hinting and
             glyph rendering engines to map Unicode codepoints to vector tables
@@ -169,9 +171,9 @@ export default function TextToVectorPage() {
             </li>
           </ol>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             2. Core Use Cases: Figma, Web Animation, Print & CNC Plotters
-          </h3>
+          </h2>
           <p>
             Converting Arabic text to pure vector path data solves critical
             problems across multiple creative industries:
@@ -207,9 +209,9 @@ export default function TextToVectorPage() {
             </li>
           </ul>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             3. Privacy & Performance Advantages of In-Browser Processing
-          </h3>
+          </h2>
           <p>
             Traditional online font converters often frequently require users to
             upload proprietary <code>.ttf</code> or <code>.otf</code> files to
@@ -225,9 +227,9 @@ export default function TextToVectorPage() {
             compliance with corporate data privacy standards.
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <h2 className="text-xl font-bold text-slate-900 mt-8 mb-2">
             4. Integrating Outlined SVG Vectors into Web Workflows
-          </h3>
+          </h2>
           <p>
             Once you extract your SVG vector path code, you can paste it
             directly into your HTML/JSX structure:
@@ -274,10 +276,42 @@ export default function TextToVectorPage() {
             >
               Keshida Tatweel generator
             </Link>
+            . If you want to review how your Arabic, English, or French copy
+            sounds aloud before locking it into vector shapes, you can also use
+            our browser-native{" "}
+            <Link
+              href="/tools/text-to-speech/"
+              className="text-blue-600 font-semibold underline hover:text-blue-800"
+            >
+              Text to Speech tool
+            </Link>
             .
           </p>
 
-          <h3 className="text-xl font-bold text-slate-900 mt-6 mb-2">
+          <div className="mt-8 pt-6 border-t border-slate-200">
+            <p className="text-sm text-slate-600">
+              This tool is developed within the <strong>TextArabi</strong> suite
+              by{" "}
+              <Link
+                href="/about"
+                className="text-blue-600 font-semibold underline hover:text-blue-800"
+              >
+                Eng. Joseph Thomas
+              </Link>{" "}
+              through the software consultancy{" "}
+              <a
+                href="https://freelancewebdesignusa.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 font-semibold underline hover:text-blue-800"
+              >
+                Freelance Web Design USA LLC
+              </a>
+              .
+            </p>
+          </div>
+
+          <h3 className="text-xl font-bold text-slate-900 mt-10 mb-4">
             Frequently Asked Questions (FAQ)
           </h3>
           <div className="space-y-4 my-6">
