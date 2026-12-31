@@ -58,15 +58,44 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "markdown-generator-file-upload-download-copy-paste-guide",
     "convert-plain-rich-text-to-markdown-online",
     "equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop",
+    "unminify-webpage-view-source-html-nextjs-wordpress",
   ];
 
-  return [
-    // Core Platform Pages
+  const getArticleLastModified = (slug: string): Date => {
+    switch (slug) {
+      case "unminify-webpage-view-source-html-nextjs-wordpress":
+        return codeUnminifierDate;
+      case "equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop":
+        return keshidaArticleDate;
+      case "convert-plain-rich-text-to-markdown-online":
+        return plainRichMarkdownArticleDate;
+      case "markdown-generator-file-upload-download-copy-paste-guide":
+        return workflowArticleDate;
+      case "python-arabic-text-shaping-reportlab-matplotlib":
+        return pythonArticleDate;
+      case "how-to-architect-dual-language-rtl-ltr-nextjs-apps":
+        return newArticleDate;
+      case "fix-indesign-arabic-text":
+      case "react-native-flutter-tailwind-rtl-arabic-fix":
+        return latestBatchDate;
+      default:
+        return buildDate;
+    }
+  };
+
+  const entries: MetadataRoute.Sitemap = [
+    // Core English Platform Pages
     {
       url: `${baseUrl}/`,
-      lastModified: buildDate,
+      lastModified: codeUnminifierDate,
       changeFrequency: "daily",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/tools/`,
+      lastModified: codeUnminifierDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/about/`,
@@ -76,9 +105,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/blog/`,
-      lastModified: keshidaArticleDate,
+      lastModified: codeUnminifierDate,
       changeFrequency: "daily",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/contact/`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/privacy-policy/`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/terms/`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.3,
     },
     {
       url: `${baseUrl}/tools/arabic-text-normalizer/`,
@@ -132,9 +179,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Core Arabic Platform Pages
     {
       url: `${baseUrl}/ar/`,
-      lastModified: buildDate,
+      lastModified: codeUnminifierDate,
       changeFrequency: "daily",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/ar/tools/`,
+      lastModified: codeUnminifierDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/ar/about/`,
@@ -144,7 +197,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/ar/blog/`,
-      lastModified: keshidaArticleDate,
+      lastModified: codeUnminifierDate,
       changeFrequency: "daily",
       priority: 0.9,
     },
@@ -216,71 +269,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
 
     // English Blog Articles
-    ...slugs.map((slug) => {
-      let modDate = buildDate;
-      if (
-        slug ===
-        "equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop"
-      ) {
-        modDate = keshidaArticleDate;
-      } else if (slug === "convert-plain-rich-text-to-markdown-online") {
-        modDate = plainRichMarkdownArticleDate;
-      } else if (
-        slug === "markdown-generator-file-upload-download-copy-paste-guide"
-      ) {
-        modDate = workflowArticleDate;
-      } else if (slug === "python-arabic-text-shaping-reportlab-matplotlib") {
-        modDate = pythonArticleDate;
-      } else if (
-        slug === "how-to-architect-dual-language-rtl-ltr-nextjs-apps"
-      ) {
-        modDate = newArticleDate;
-      } else if (
-        slug === "fix-indesign-arabic-text" ||
-        slug === "react-native-flutter-tailwind-rtl-arabic-fix"
-      ) {
-        modDate = latestBatchDate;
-      }
-      return {
-        url: `${baseUrl}/blog/${slug}/`,
-        lastModified: modDate,
-        changeFrequency: "monthly" as const,
-        priority: 0.8,
-      };
-    }),
+    ...slugs.map((slug) => ({
+      url: `${baseUrl}/blog/${slug}/`,
+      lastModified: getArticleLastModified(slug),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
 
     // Arabic Blog Articles
-    ...slugs.map((slug) => {
-      let modDate = buildDate;
-      if (
-        slug ===
-        "equalize-arabic-text-lines-keshida-tatweel-illustrator-photoshop"
-      ) {
-        modDate = keshidaArticleDate;
-      } else if (slug === "convert-plain-rich-text-to-markdown-online") {
-        modDate = plainRichMarkdownArticleDate;
-      } else if (
-        slug === "markdown-generator-file-upload-download-copy-paste-guide"
-      ) {
-        modDate = workflowArticleDate;
-      } else if (slug === "python-arabic-text-shaping-reportlab-matplotlib") {
-        modDate = pythonArticleDate;
-      } else if (
-        slug === "how-to-architect-dual-language-rtl-ltr-nextjs-apps"
-      ) {
-        modDate = newArticleDate;
-      } else if (
-        slug === "fix-indesign-arabic-text" ||
-        slug === "react-native-flutter-tailwind-rtl-arabic-fix"
-      ) {
-        modDate = latestBatchDate;
-      }
-      return {
-        url: `${baseUrl}/ar/blog/${slug}/`,
-        lastModified: modDate,
-        changeFrequency: "monthly" as const,
-        priority: 0.8,
-      };
-    }),
+    ...slugs.map((slug) => ({
+      url: `${baseUrl}/ar/blog/${slug}/`,
+      lastModified: getArticleLastModified(slug),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
+
+  // Ensure unique URLs in the generated static XML sitemap
+  const seen = new Set<string>();
+  return entries.filter((entry) => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
 }
