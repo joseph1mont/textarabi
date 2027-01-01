@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "اختبار سرعة الطباعة بالعربية والإنجليزية (WPM) اونلاين | TextArabi",
   description:
     "اختبر سرعة ودقة طباعتك بالعربية والإنجليزية في الوقت الفعلي مع حاسبة الكلمات في الدقيقة (WPM). يتضمن مؤقتاً لمدى دقيقة واحدة، تتبع الأخطاء بالخطوط الحمراء، وخيار تحميل نصوص جديدة.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/tools/typing-test/",
-  },
+  alternates: getPageAlternates("/tools/typing-test/", "ar"),
 };
 
 export default function TypingTestArPage() {
@@ -76,8 +74,6 @@ export default function TypingTestArPage() {
         lang="ar"
         allowedTool="typing-test"
       />
-
-      <BuyMeACoffeeButton />
 
       {/* Comprehensive Technical SEO & Developer Guide */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">

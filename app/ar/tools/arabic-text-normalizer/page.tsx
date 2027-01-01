@@ -3,15 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import FileToolUploader from "@/components/FileToolUploader";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title:
     "منقي ومعالج النصوص العربية، عداد الأحرف، تنسيق JSON واستخراج OCR | TextArabi",
   description:
     "أداة احترافية وشاملة لمعالجة النصوص العربية: إزالة التشكيل، إصلاح تداخل وحروف الفوتوشوب المقلوبة، عداد الأحرف وسوم الميتا، تنسيق بيانات JSON، واستخراج النصوص من الصور (OCR).",
-  alternates: {
-    canonical: "https://textarabi.com/ar/tools/arabic-text-normalizer/",
-  },
+
+  alternates: getPageAlternates("/tools/arabic-text-normalizer/", "ar"),
 };
 
 export default function ArabicTextNormalizerArPage() {

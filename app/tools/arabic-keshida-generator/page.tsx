@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import FileToolUploader from "@/components/FileToolUploader";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Arabic Keshida Generator & Tatweel Text Justifier | TextArabi",
   description:
     "Free online Arabic Keshida (Tatweel) generator to insert or strip elongations, justify paragraph alignment, and fix stretched typography for designers and CSS developers.",
-  alternates: {
-    canonical: "https://textarabi.com/tools/arabic-keshida-generator/",
-  },
+  alternates: getPageAlternates("/tools/arabic-keshida-generator/", "en"),
 };
 
 export default function KeshidaGeneratorPage() {

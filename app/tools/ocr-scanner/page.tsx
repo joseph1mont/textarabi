@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "OCR Text Extractor & Image Scanner Online | TextArabi",
   description:
     "Extract English and multi-language text accurately from images, documents, or screenshots instantly using browser-based AI OCR technology.",
-  alternates: {
-    canonical: "https://textarabi.com/tools/ocr-scanner/",
-  },
+  alternates: getPageAlternates("/tools/ocr-scanner/", "en"),
 };
 
 export default function OcrTextScannerEnPage() {

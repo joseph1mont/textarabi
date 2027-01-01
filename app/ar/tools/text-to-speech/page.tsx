@@ -3,16 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SpeechPlayer from "@/components/SpeechPlayer";
 import FileToolUploader from "@/components/FileToolUploader";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title:
     "تحويل النص إلى كلام أونلاين مجانًا (عربي، إنجليزي، فرنسي) | TextArabi",
   description:
     "استمع إلى النصوص العربية والإنجليزية والفرنسية وغيرها مباشرة في المتصفح عبر أداة تحويل النص إلى كلام المجانية على TextArabi مع تحكم بالسرعة وطبقة الصوت وبدون رفع بيانات.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/tools/text-to-speech/",
-  },
+  alternates: getPageAlternates("/tools/text-to-speech/", "ar"),
 };
 
 export default function ArabicTextToSpeechPage() {
@@ -102,8 +100,6 @@ export default function ArabicTextToSpeechPage() {
           acceptedExtensions=".txt,.srt,.csv"
         />
       </section>
-
-      <BuyMeACoffeeButton />
 
       {/* دليل تقني شامل لتحسين محركات البحث والإجابات */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">

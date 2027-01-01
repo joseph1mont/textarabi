@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MarkdownConverterWorkspace from "@/components/MarkdownConverterWorkspace";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title:
     "أداة تحويل النص المنسق وHTML إلى ماركدون (Markdown) اونلاين | TextArabi",
   description:
     "حول النصوص المنسقة من جوجل دكس، وورد، أو كود HTML إلى ماركدون (Markdown) نظيف وجاهز للنشر فورياً. دعم كامل لرفع الملفات، الجداول، والنسخ السريع.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/tools/rich-text-to-markdown/",
-  },
+  alternates: getPageAlternates("/tools/rich-text-to-markdown/", "en"),
 };
 
 export default function ArabicMarkdownConverterPage() {

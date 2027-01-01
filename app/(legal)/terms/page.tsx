@@ -11,14 +11,13 @@ import {
   FileCheck,
   Mail,
 } from "lucide-react";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Terms of Service | TextArabi",
   description:
     "Read the Terms of Service for TextArabi. Learn about user responsibilities, client-side resource limitations, and licensing rules.",
-  alternates: {
-    canonical: "https://textarabi.com/terms",
-  },
+  alternates: getPageAlternates("/terms/", "en"),
 };
 
 export default function TermsOfServiceEN() {

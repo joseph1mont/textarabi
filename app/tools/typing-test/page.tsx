@@ -2,15 +2,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Typing Speed Test & WPM Calculator (Arabic & English) | TextArabi",
   description:
     "Test your typing speed and accuracy in real-time with our interactive WPM calculator for both English and Arabic. Features a live 60-second timer, word error strikethrough, and custom text loading.",
-  alternates: {
-    canonical: "https://textarabi.com/tools/typing-test/",
-  },
+
+  alternates: getPageAlternates("/tools/typing-test/", "en"),
 };
 
 export default function TypingTestPage() {
@@ -97,8 +96,6 @@ export default function TypingTestPage() {
           </Link>
         </div>
       </div>
-
-      <BuyMeACoffeeButton />
 
       {/* 1200+ Words Technical SEO Guide */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">

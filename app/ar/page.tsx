@@ -13,15 +13,14 @@ import {
 } from "lucide-react";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import { WhyTextArabi } from "@/components/WhyTextArabi";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title:
     "أَدَوَات مُعَالَجَةِ النُّصُوصِ العَرَبِيَّةِ وَحِسَابِ الكَلِمَاتِ | TextArabi",
   description:
     "مجموعة أدوات برمجية متكاملة للمصممين والمطورين لتنظيف النصوص، إزالة الحركات والتشكيل، وتصحيح الكلمات المعكوسة في برامج التصميم مع دعم النسخ بترميز HTML الاحترافي.",
-  alternates: {
-    canonical: "https://textarabi.com/ar",
-  },
+  alternates: getPageAlternates("/", "ar"),
 };
 
 export default function ArabicHomePage() {

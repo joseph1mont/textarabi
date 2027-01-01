@@ -3,15 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SpeechPlayer from "@/components/SpeechPlayer";
 import FileToolUploader from "@/components/FileToolUploader";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Free Text to Speech Online (Arabic, English & French) | TextArabi",
   description:
     "Listen to Arabic, English, French, and other languages directly in your browser with our free client-side Text-to-Speech tool. Adjust voice, speed, and pitch with zero server uploads.",
-  alternates: {
-    canonical: "https://textarabi.com/tools/text-to-speech/",
-  },
+  alternates: getPageAlternates("/tools/text-to-speech/", "en"),
 };
 
 export default function TextToSpeechPage() {
@@ -101,8 +99,6 @@ export default function TextToSpeechPage() {
           acceptedExtensions=".txt,.srt,.csv"
         />
       </section>
-
-      <BuyMeACoffeeButton />
 
       {/* 1000+ Words Technical SEO & AEO Guide */}
       <section className="max-w-5xl mx-auto px-4 mt-12 py-8 border-t border-slate-200">

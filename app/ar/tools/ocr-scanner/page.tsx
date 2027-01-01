@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "أداة استخراج النصوص OCR من الصور اونلاين | TextArabi",
   description:
     "استخرج النصوص العربية والإنجليزية بدقة عالية من الصور، لقطات الشاشة، والمستندات الممسوحة ضوئياً بشكل فوري وآمن داخل المتصفح.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/tools/ocr-scanner/",
-  },
+
+  alternates: getPageAlternates("/tools/ocr-scanner/", "ar"),
 };
 
 export default function OcrTextScannerArPage() {

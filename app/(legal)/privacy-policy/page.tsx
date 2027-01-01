@@ -12,14 +12,13 @@ import {
   Mail,
   UserCheck,
 } from "lucide-react";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | TextArabi",
   description:
     "Read the Privacy Policy for TextArabi. Learn how we handle information, our adherence to client-side privacy, and Google AdSense compliance rules.",
-  alternates: {
-    canonical: "https://textarabi.com/privacy-policy",
-  },
+  alternates: getPageAlternates("/privacy-policy/", "en"),
 };
 
 export default function PrivacyPolicyEN() {

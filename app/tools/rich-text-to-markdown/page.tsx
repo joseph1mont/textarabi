@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MarkdownConverterWorkspace from "@/components/MarkdownConverterWorkspace";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Rich Text & HTML to Markdown Converter Online | TextArabi",
   description:
     "Convert formatted Rich Text, Google Docs, Word pastes, and raw HTML into clean GitHub-Flavored Markdown instantly in your browser. Upload files or download .md output.",
-  alternates: {
-    canonical: "https://textarabi.com/tools/rich-text-to-markdown/",
-  },
+  alternates: getPageAlternates("/tools/rich-text-to-markdown/", "en"),
 };
 
 export default function RichTextToMarkdownPage() {

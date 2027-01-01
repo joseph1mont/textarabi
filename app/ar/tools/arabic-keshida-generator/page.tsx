@@ -4,14 +4,13 @@ import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
 import FileToolUploader from "@/components/FileToolUploader";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "أداة تطويل النص العربي والكشيدة الذكية اونلاين | TextArabi",
   description:
     "أداة احترافية ومتقدمة لتطويل النصوص العربية وإضافة الكشيدة أونلاين: توازن تلقائي بين الحروف، تحسين المظهر البصري للعناوين والفقرات، ضبط محاذاة السطور للتصاميم والمطبوعات، ومعالجة ذكية تحافظ على الحركات والتشكيل وقواعد اليونيكود.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/tools/arabic-keshida-generator/",
-  },
+  alternates: getPageAlternates("/tools/arabic-keshida-generator/", "ar"),
 };
 
 export default function KashidaArPage() {

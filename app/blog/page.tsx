@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import { articles } from "@/data/articles";
 import BlogSidebar from "@/components/BlogSidebar";
 import BlogTagFilter from "@/components/BlogTagFilter";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Technical Guides & Engineering Blog | TextArabi",
   description:
-    "Here is exactly how technical resources covering bidirectional layout algorithms, font parsing performance, and internationalization SEO.",
-  alternates: {
-    canonical: "https://textarabi.com/blog",
-  },
+    "Technical guides and engineering resources covering bidirectional layout algorithms, font parsing performance, and internationalization SEO.",
+  alternates: getPageAlternates("/blog/", "en"),
 };
 
 export default function EnglishBlogIndex() {
@@ -23,7 +22,7 @@ export default function EnglishBlogIndex() {
       name: "Engineering Logs & Text Processing Guides | TextArabi",
       description:
         "Technical articles on web development, RTL text handling, and database optimization.",
-      url: "https://textarabi.com/blog",
+      url: "https://textarabi.com",
       inLanguage: "en",
     },
     {
@@ -34,13 +33,13 @@ export default function EnglishBlogIndex() {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://textarabi.com",
+          item: "https://textarabi.com/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Blog",
-          item: "https://textarabi.com/blog",
+          item: "https://textarabi.com",
         },
       ],
     },

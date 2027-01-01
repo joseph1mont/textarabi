@@ -3,9 +3,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-cairo: var(--font-cairo), sans-serif;
-  --font-tajawal: var(--font-tajawal), sans-serif;
-  --font-amiri: var(--font-amiri), serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-cairo: "Cairo", sans-serif;
+  --font-tajawal: "Tajawal", sans-serif;
+  --font-amiri: "Amiri", serif;
 
   /* Color System */
   --color-background: hsl(210 40% 98%);
@@ -67,7 +68,11 @@
 }
 
 :root {
-  font-family: var(--font-cairo), sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-cairo: "Cairo", sans-serif;
+  --font-tajawal: "Tajawal", sans-serif;
+  --font-amiri: "Amiri", serif;
+  font-family: "Cairo", sans-serif;
 }
 
 @layer base {

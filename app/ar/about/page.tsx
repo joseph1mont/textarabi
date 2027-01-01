@@ -2,14 +2,13 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "من نحن | المهندس جوزيف توماس",
   description:
     "تعرف على المهندس جوزيف توماس، خبير هندسة البرمجيات والسيو. محاضر سابق في جامعة حلب ومطور منصات لغوية متقدمة.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/about",
-  },
+  alternates: getPageAlternates("/about/", "ar"),
 };
 
 export default function AboutAR() {

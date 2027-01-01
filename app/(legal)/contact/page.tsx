@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   Zap,
   Building2,
-  Lock,
 } from "lucide-react";
 
 export default function ContactFormEN() {

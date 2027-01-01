@@ -11,14 +11,13 @@ import {
   FileCheck,
   Mail,
 } from "lucide-react";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "شروط الخدمة | تيكست عربي",
   description:
     "اقرأ شروط الخدمة الخاصة بـ تيكست عربي. تعرف على مسؤوليات المستخدم، وقيود موارد جانب العميل، وقواعد الترخيص.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/terms",
-  },
+  alternates: getPageAlternates("/terms/", "ar"),
 };
 
 export default function TermsOfServiceAR() {

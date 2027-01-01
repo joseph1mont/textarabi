@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "مُحول النص العربي إلى متجه SVG اونلاين | TextArabi",
   description:
     "حول الكلمات والنصوص العربية إلى أكواد متجهة SVG عالية الدقة ونظيفة: أداة مجانية للمطورين والمصممين لتوليد رسومات متجاوبة للشعارات وواجهات الويب وتطبيقات React/Next.js دون الحاجة لتضمين ملفات خطوط خارجية.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/tools/arabic-text-to-vector/",
-  },
+  alternates: getPageAlternates("/tools/arabic-text-to-vector/", "ar"),
 };
 
 export default function VectorTextArPage() {

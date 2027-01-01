@@ -4,14 +4,13 @@ import type { Metadata } from "next";
 import { articles } from "@/data/articles";
 import BlogSidebar from "@/components/BlogSidebar";
 import BlogTagFilter from "@/components/BlogTagFilter";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "الأدلة التقنية والمدونة الرقمية | TextArabi",
   description:
     "مقالات فنية وتطويرية مخصصة لمعالجة النصوص العربية، تحسين السيو، وضبط خطوط واجهات الاستخدام.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/blog",
-  },
+  alternates: getPageAlternates("/blog/", "ar"),
 };
 
 export default function ArabicBlogIndex() {
@@ -24,7 +23,7 @@ export default function ArabicBlogIndex() {
       name: "الأدلة التقنية وتطوير النصوص | TextArabi",
       description:
         "مقالات فنية وتطويرية مخصصة لمعالجة النصوص العربية، تحسين السيو، وضبط خطوط واجهات الاستخدام.",
-      url: "https://textarabi.com/ar/blog",
+      url: "https://textarabi.com",
       inLanguage: "ar",
     },
     {
@@ -35,13 +34,13 @@ export default function ArabicBlogIndex() {
           "@type": "ListItem",
           position: 1,
           name: "الرئيسية",
-          item: "https://textarabi.com/ar",
+          item: "https://textarabi.com/ar/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "المدونة",
-          item: "https://textarabi.com/ar/blog",
+          item: "https://textarabi.com",
         },
       ],
     },

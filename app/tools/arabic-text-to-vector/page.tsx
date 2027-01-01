@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import AutoRTLPluginBanner from "@/components/AutoRTLPluginBanner";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Arabic Text to Vector (SVG Path) Outline Converter | TextArabi",
   description:
     "Convert Arabic text, typography, and calligraphic fonts into raw SVG vector path outlines directly in your browser. Lock glyph curves for Figma, Illustrator, and laser cutting.",
-  alternates: {
-    canonical: "https://textarabi.com/tools/arabic-text-to-vector/",
-  },
+  alternates: getPageAlternates("/tools/arabic-text-to-vector/", "en"),
 };
 
 export default function TextToVectorPage() {

@@ -2,14 +2,13 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "About | Eng. Joseph Thomas",
   description:
     "Meet Eng. Joseph Thomas, a CS Engineer with 25+ years of experience in SEO, web development, and former IT instructor at Aleppo University.",
-  alternates: {
-    canonical: "https://textarabi.com/about",
-  },
+  alternates: getPageAlternates("/about/", "en"),
 };
 
 export default function AboutEN() {

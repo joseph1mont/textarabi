@@ -12,14 +12,13 @@ import {
   UserCheck,
   Mail,
 } from "lucide-react";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "سياسة الخصوصية | تيكست عربي",
   description:
     "اقرأ سياسة الخصوصية لـ تيكست عربي. تعرف على كيفية التعامل مع المعلومات، والتزامنا بالخصوصية من جانب العميل، وقواعد الامتثال لـ Google AdSense.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/privacy-policy",
-  },
+  alternates: getPageAlternates("/privacy-policy/", "ar"),
 };
 
 export default function PrivacyPolicyAR() {

@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from "react";
-import BuyMeACoffeeButton from "@/components/BuyMeACoffeeButton";
 
 interface FileToolUploaderProps {
   title?: string;
@@ -161,9 +160,7 @@ export default function FileToolUploader({
           <p className="text-sm text-emerald-700 max-w-lg mx-auto font-tajawal">
             {t.successDesc}
           </p>
-          <div className="pt-2 flex justify-center">
-            <BuyMeACoffeeButton />
-          </div>
+          <div className="pt-2 flex justify-center"></div>
         </div>
       )}
     </div>

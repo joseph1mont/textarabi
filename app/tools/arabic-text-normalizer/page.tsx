@@ -3,15 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import FileToolUploader from "@/components/FileToolUploader";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title:
     "All-in-One Arabic Text Normalizer, Character Counter & JSON Tool | TextArabi",
   description:
     "Free online Arabic text normalizer, reversed text fixer, diacritics stripper, character counter, JSON formatter, and browser-based OCR extractor for SEO and software developers.",
-  alternates: {
-    canonical: "https://textarabi.com/tools/arabic-text-normalizer/",
-  },
+  alternates: getPageAlternates("/tools/arabic-text-normalizer/", "en"),
 };
 
 export default function ArabicTextNormalizerEnPage() {

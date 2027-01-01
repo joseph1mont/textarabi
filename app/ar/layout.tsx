@@ -5,9 +5,6 @@ export const metadata: Metadata = {
   title: "أدوات معالجة ومصحح النصوص العربية وحساب الحروف | تيكست عربي",
   description:
     "منصة برمجية متطورة لتنظيف وإزالة تشكيل النصوص العربية، معالجة مشاكل فوتوشوب وإليستريتور، وحساب عدد الكلمات بدقة بالاعتماد على محرك Sandbox آمن ولحظي.",
-  alternates: {
-    canonical: "https://textarabi.com/ar/",
-  },
 };
 
 export default function ArabicRootLayout({

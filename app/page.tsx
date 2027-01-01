@@ -9,19 +9,16 @@ import {
   Cpu,
   Database,
   FileText,
-  Layers,
-  CheckCircle2,
 } from "lucide-react";
 import TextUtilityPanel from "@/components/TextUtilityPanel";
 import { WhyTextArabi } from "@/components/WhyTextArabi";
+import { getPageAlternates } from "@/lib/get-page-alternates";
 
 export const metadata: Metadata = {
   title: "Arabic Text Processing Tools & Word Counter | TextArabi",
   description:
     "A comprehensive suite of web tools for developers, designers, and editors to strip diacritics (Tashkeel), reverse backwards text for design software, count letters/words accurately, and copy clean semantic HTML.",
-  alternates: {
-    canonical: "https://textarabi.com",
-  },
+  alternates: getPageAlternates("/", "en"),
 };
 
 export default function EnglishHomePage() {
